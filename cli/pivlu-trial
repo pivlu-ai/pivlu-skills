@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""Call one of Pivlu's five public trial tools over HTTPS."""
+
+import argparse
+import json
+import sys
+from urllib.error import HTTPError, URLError
+from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+ENDPOINT = "https://pivlu.com/mcp/trial/call"
+TOOLS = ("apps", "app_lookup", "hot", "search", "list_early_apps")
+
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def build_request(tool, arguments):
+    return Request(
+        ENDPOINT,
+        data=json.dumps({"tool": tool, "args": arguments}).encode("utf-8"),
+        headers={"Accept": "application/json", "Content-Type": "application/json"},
+        method="POST",
+    )
+
+
+def main(argv=None, opener=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("tool", choices=TOOLS)
+    parser.add_argument("--args", default="{}", help="tool arguments as a JSON object")
+    parser.add_argument("--lang", choices=("en", "zh"), help="override args.lang")
+    parser.add_argument("--limit", type=int, help="override args.limit (1–10)")
+    options = parser.parse_args(argv)
+    try:
+        arguments = json.loads(options.args)
+    except ValueError:
+        parser.error("--args must be a valid JSON object")
+    if not isinstance(arguments, dict):
+        parser.error("--args must be a JSON object")
+    arguments["lang"] = options.lang or arguments.get("lang", "en")
+    arguments["limit"] = options.limit if options.limit is not None else arguments.get("limit", 3)
+    if arguments["lang"] not in ("en", "zh"):
+        parser.error("lang must be en or zh")
+    if type(arguments["limit"]) is not int or not 1 <= arguments["limit"] <= 10:
+        parser.error("limit must be an integer from 1 to 10")
+
+    opener = opener or build_opener(NoRedirect())
+    try:
+        with opener.open(build_request(options.tool, arguments), timeout=20) as response:
+            result = json.load(response)
+    except HTTPError as error:
+        print(f"Pivlu trial returned HTTP {error.code}.", file=sys.stderr)
+        if error.code == 429:
+            retry = error.headers.get("Retry-After")
+            print("The trial allows three calls per IP per UTC day.", file=sys.stderr)
+            if retry:
+                print(f"Retry-After: {retry}", file=sys.stderr)
+        return 1
+    except (OSError, URLError, ValueError):
+        print("Pivlu trial could not return a valid JSON response.", file=sys.stderr)
+        return 1
+    if not isinstance(result, dict) or result.get("tool") != options.tool or "result" not in result:
+        print("Pivlu trial returned an unexpected response.", file=sys.stderr)
+        return 1
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

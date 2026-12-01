@@ -1,0 +1,1591 @@
+#!/usr/bin/env python3
+"""Read-only local App Store submission checks. Python 3.8+, standard library only."""
+
+import argparse
+import json
+import os
+import plistlib
+import re
+import struct
+import sys
+from bisect import bisect_right
+from dataclasses import dataclass, field, replace
+from functools import cached_property
+from pathlib import Path, PurePosixPath
+from urllib.parse import urlsplit
+from xml.parsers.expat import ExpatError
+
+APPLE_GUIDELINES = "https://developer.apple.com/app-store/review/guidelines/"
+APPLE_PRIVACY_MANIFEST = "https://developer.apple.com/documentation/bundleresources/privacy-manifest-files"
+APPLE_REQUIRED_REASON = "https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api"
+
+DISCLAIMER = {
+    "zh": "本地自动化静态预检，辅助提前排查常见拒审项，不能替代苹果官方人工审核。",
+    "en": "These local automated static checks help spot common submission issues early. They cannot replace official human App Review by Apple.",
+}
+
+# code, severity, guideline, category, Chinese title, English title, condition, remediation
+_RULES = (
+    ("PRIVACY", "blocker", "5.1.1 / Privacy Manifest", "privacy", "必需理由 API 的隐私清单", "Required-reason API manifest",
+     "源码使用必需理由 API，但相关隐私清单缺少类别或理由。", "A required-reason API is used without a matching category or reason in the privacy manifest.",
+     "在使用该 API 的目标中打包 PrivacyInfo.xcprivacy，选择与实际用途一致的 Apple 批准理由。", "Bundle PrivacyInfo.xcprivacy with the target using the API and choose an Apple-approved reason that matches its actual use."),
+    ("PLIST", "blocker", "5.1.1", "privacy", "系统权限用途说明", "System permission purpose strings",
+     "权限调用缺少用途说明，或说明过短、仍为占位文本。", "A permission call has a missing, short, or placeholder purpose string.",
+     "在发布目标的 Info.plist 或 Expo 配置中写明用户为何在该功能中授权，并检查各语言文案。", "Explain why the feature asks for access in the release target’s Info.plist or Expo configuration and check each localization."),
+    ("SIWA", "warn", "4.8", "auth", "第三方登录与等效选项", "Equivalent option for third-party login",
+     "检测到第三方登录，但未发现 Sign in with Apple 集成迹象。", "Third-party sign-in is present without a Sign in with Apple integration marker.",
+     "核对主账号是否适用 4.8 和例外；适用时提供 Sign in with Apple 或符合条款隐私条件的等效登录。", "Check whether 4.8 and its exceptions apply to the primary account. If applicable, offer Sign in with Apple or an equivalent login that meets the privacy criteria."),
+    ("DELETE", "warn", "5.1.1(v)", "auth", "应用内账号删除", "In-app account deletion",
+     "发现账号创建流程，但未找到删除账号入口迹象。", "Account creation is present without an in-app account deletion marker.",
+     "在账号设置中加上可发起删除的入口，并验证确认、后台处理和用户提示。", "Add a way to initiate deletion in account settings and verify confirmation, backend handling, and user messaging."),
+    ("IAP", "warn", "3.1.1", "commerce", "恢复购买入口", "Purchase restoration",
+     "发现内购集成，但未找到恢复购买逻辑。", "In-app purchase integration is present without a restoration marker.",
+     "为可恢复的商品提供清晰的恢复入口，调用所用内购 SDK 的恢复接口并用沙盒账号验证。", "Expose restoration for restorable products, call the purchase SDK’s restore API, and verify it with a sandbox account."),
+    ("IAP", "warn", "3.1.2", "commerce", "订阅付费墙披露", "Subscription paywall disclosures",
+     "订阅界面缺少隐私政策、服务条款链接、自动续费或取消说明。", "A subscription paywall lacks privacy or terms links, renewal disclosure, or cancellation guidance.",
+     "在购买前展示续费和取消方式，放置可打开的隐私政策与条款或 EULA 链接。", "Show renewal and cancellation information before purchase and provide usable links to the privacy policy and terms or EULA."),
+    ("IAP", "warn", "3.1.1 / 3.1.1(a)", "commerce", "站外支付入口", "External payment links",
+     "iOS 界面或前端代码指向网页结账或站外购买。", "iOS-facing copy or frontend code directs users to web checkout or external purchases.",
+     "按数字商品类型、目标 storefront 和所用权益核对规则，调整该入口的展示范围并验证发布配置。", "Check the digital goods type, storefronts, and any entitlements. Adjust where the link appears and verify the release configuration."),
+    ("SEC", "blocker", "2.1 / Security", "security", "硬编码凭据", "Hardcoded credentials",
+     "文件含私钥或生产密钥格式的字面量。", "A file contains a private-key marker or a literal resembling a production credential.",
+     "撤销并轮换已暴露的凭据，将特权密钥放到服务端并移除应用包中的副本。", "Revoke and rotate exposed credentials, keep privileged keys on the server, and remove copies from the app bundle."),
+    ("NET", "warn", "2.1 / 2.5", "security", "发布接口地址", "Release endpoint addresses",
+     "业务代码或发布配置中残留本地、内网地址或明文 HTTP 接口。", "App code or release configuration contains a loopback, private, or cleartext HTTP endpoint.",
+     "把开发地址限制在调试配置，发布版本指向实机可访问的 HTTPS 接口。", "Limit development endpoints to debug builds and use a device-accessible HTTPS endpoint in release builds."),
+    ("ATS", "warn", "2.5 / ATS", "security", "全局传输安全例外", "Global transport security exception",
+     "应用对所有域名放宽 ATS，且配置未提供风险说明。", "The app relaxes ATS globally without a documented rationale in its configuration.",
+     "优先使用 HTTPS。若确有例外，按最小域名和范围配置，并记录原因。", "Prefer HTTPS. For necessary exceptions, use the smallest domain scope and document the reason."),
+    ("PLACEHOLDER", "warn", "2.1", "quality", "未完成的界面文案", "Unfinished UI copy",
+     "用户可见文本或本地化资源中残留占位文案。", "User-visible text or localization contains unfinished copy.",
+     "替换占位文本并在各语言的发布构建中走一遍相关页面。", "Replace placeholder text and walk through the affected screens in each release localization."),
+    ("EXPORT", "info", "2.1 / Export Compliance", "quality", "加密出口合规声明", "Encryption export declaration",
+     "发布目标未找到加密出口合规的布尔声明。", "The release target lacks a visible Boolean encryption export declaration.",
+     "按实际加密用途完成出口合规判断，再填写 ITSAppUsesNonExemptEncryption 及适用的文档。", "Determine export compliance from the app’s actual encryption use and fill in ITSAppUsesNonExemptEncryption and any applicable documentation."),
+    ("PRIVACY-URL", "warn", "5.1.1(i)", "privacy", "隐私政策链接", "Privacy policy link",
+     "本地声明的隐私政策链接为空，或指向占位及本地域名。", "A declared local privacy policy link is empty or points to a placeholder or local host.",
+     "把公开隐私政策的 HTTPS 链接放入应用及 App Store Connect，并手动打开确认。", "Add the public HTTPS privacy policy link in the app and App Store Connect, then open it manually to verify access."),
+    ("BETA", "warn", "2.2", "quality", "测试版商店文案", "Beta wording in storefront copy",
+     "应用名称、显示名或商店文案含独立的测试版或演示用语。", "The app name, display name, or storefront text contains standalone prerelease wording.",
+     "在正式商店资料中写清当前可用功能，并通过 TestFlight 分发测试构建。", "Describe currently available features in production store metadata and use TestFlight for prerelease builds."),
+    ("PLAT", "warn", "2.3.10", "quality", "其他平台文案", "Other platforms in iOS copy",
+     "iOS 用户可见文案提及 Android 或 Google Play。", "iOS-facing copy mentions Android or Google Play.",
+     "为 iOS 单独维护相关文案，保留用户在当前平台需要的信息。", "Keep separate iOS copy that gives users the information they need on this platform."),
+    ("ICON", "warn", "2.3 / App Icon", "quality", "商店图标尺寸与透明度", "Store icon size and transparency",
+     "找不到 1024×1024 图标配置，或对应 PNG 含 Alpha 通道。", "The configuration lacks a 1024×1024 icon, or its PNG has an alpha channel.",
+     "在应用图标资产中加入 1024×1024 图像。如果使用 PNG，导出无透明通道版本。", "Supply a 1024×1024 app icon asset. If using PNG, export it without an alpha channel."),
+    ("LAUNCH", "warn", "4.0", "quality", "启动界面配置", "Launch screen configuration",
+     "iOS 应用配置缺少启动 Storyboard 或 Launch Screen 声明。", "iOS app configuration lacks a launch storyboard or launch screen declaration.",
+     "配置发布目标的启动界面，安装到实机查看冷启动效果。", "Configure the release target’s launch screen and check a cold launch on a device."),
+    ("MINVER", "warn", "2.1 / Compatibility", "quality", "部署目标与版本号", "Deployment target and version",
+     "部署版本低于工具的 iOS 13 检查阈值，或营销版本不是三段数字。", "The deployment target is below the tool’s iOS 13 threshold, or the marketing version lacks three numeric components.",
+     "按所用依赖确认最低系统版本，调整目标值或验证旧系统；营销版本采用三段数字。", "Check the minimum OS against your dependencies and update the target or test older devices. Use three numeric marketing version components."),
+    ("ATT", "warn", "5.1.2", "privacy", "追踪授权流程", "Tracking authorization",
+     "发现追踪 SDK 或 IDFA 访问，但缺少 ATT 说明或授权调用。", "A tracking SDK or IDFA access is present without a visible ATT purpose string or authorization call.",
+     "核实真实追踪行为。适用 ATT 时，补齐用途说明，在追踪前请求授权并处理拒绝。", "Verify actual tracking behavior. Where ATT applies, explain the purpose, ask before tracking, and handle denial."),
+    ("DEBUG", "warn", "2.1 / 2.5", "security", "发布调试开关和敏感日志", "Release debug flags and sensitive logs",
+     "生产源码或配置含启用的调试绕过开关，或记录 token 的语句。", "Production inputs enable a debug or bypass flag, or contain logging of a token-like value.",
+     "关闭发布构建里的绕过开关，移除敏感日志并核对归档配置。", "Disable bypasses in release builds, remove sensitive logging, and verify archived build settings."),
+    ("PRIVATEAPI", "warn", "2.5.1 / 2.5.2", "security", "私有 API 或动态执行", "Private APIs or dynamic execution",
+     "发现私有框架、选择器或疑似下载并执行代码的调用。", "A private framework, selector, or apparent remote-code execution path is present.",
+     "改用公开 SDK，重新设计动态功能并逐项核对 2.5.1 和 2.5.2 的适用条件。", "Use public SDKs, redesign dynamic features as needed, and check the applicable conditions of 2.5.1 and 2.5.2."),
+    ("IPAD", "warn", "2.4.1", "quality", "iPad 全屏与方向", "iPad fullscreen and orientations",
+     "启用了 iPad 和全屏，但缺少多个 iPad 专用界面方向。", "iPad support and fullscreen are enabled without multiple iPad orientations.",
+     "复核全屏配置与 iPad 适配，补齐应支持的方向并在相应设备上验证。", "Review fullscreen settings and iPad layouts, declare the intended orientations, and test them on supported devices."),
+    ("HEALTH", "warn", "5.1.3 / 1.4.1", "safety", "HealthKit 用途与健康提示", "HealthKit purposes and health disclosures",
+     "集成 HealthKit 后，缺少健康数据用途说明或健康免责声明迹象。", "HealthKit is integrated without a visible health-data purpose string or health disclaimer marker.",
+     "描述实际读取的数据及用途，并按功能风险补充适用的健康提示与专业建议说明。", "Explain the health data read and its purpose. Add health disclosures and professional-care advice where the feature’s risks call for them."),
+    ("KIDS", "warn", "1.3", "safety", "儿童类目与家长门", "Kids Category and parental gates",
+     "儿童类目标记与第三方广告、追踪 SDK 或缺少家长门同时出现。", "Kids Category markers coincide with third-party ad or tracking SDKs, or an absent parental gate marker.",
+     "核查广告和数据处理是否符合儿童类目要求，并为适用链接及购买流程设置家长门。", "Confirm that advertising and data handling meet the Kids Category rules and put applicable links and purchases behind a parental gate."),
+    ("AI", "warn", "1.2 / 5.1.1 / 5.1.2(i)", "safety", "第三方 AI 披露与内容治理", "Third-party AI disclosure and moderation",
+     "第三方 AI 数据处理披露、或用户生成内容场景的举报和拉黑迹象不足。", "Third-party AI data disclosure or user-content reporting and blocking markers are missing.",
+     "说明第三方 AI 接收的数据，分享个人数据前取得明确许可，并在适用内容场景验证举报与拉黑流程。", "Disclose what third-party AI receives, obtain explicit permission before sharing personal data, and verify reporting and blocking in applicable content flows."),
+    ("CRASH", "warn", "2.1", "quality", "Swift 崩溃路径", "Swift crash paths",
+     "生产 Swift 文件中强制 try 或 fatalError 密集出现。", "A production Swift file has a cluster of forced tries or fatalError calls.",
+     "为可失败路径补充错误处理和可恢复界面，并在实机测试失败场景。", "Handle recoverable failures and test error scenarios on a device."),
+)
+
+
+def rules_catalog():
+    """Return the bilingual rule catalog used by the CLI and the static pages."""
+    return [
+        dict(id=f"IOS-{code}-{number:02}", severity=severity, guideline=guideline, category=category,
+             title={"zh": zh, "en": en}, description={"zh": desc_zh, "en": desc_en},
+             fix={"zh": fix_zh, "en": fix_en})
+        for number, (code, severity, guideline, category, zh, en, desc_zh, desc_en, fix_zh, fix_en)
+        in enumerate(_RULES, 1)
+    ]
+
+
+IGNORE_DIRS = {
+    ".git", ".hg", ".svn", ".gradle", ".dart_tool", ".expo", ".next", ".swiftpm", ".build",
+    ".venv", "venv", "node_modules", "pods", "build", "builds", "deriveddata", "dist",
+    "vendor", "carthage", "xcuserdata", "coverage", "android", "androidtest", "windows",
+    "macos", "watchos", "tvos", "visionos", "test", "tests", "uitests", "testfixtures",
+    "test-fixtures", "test_fixtures", "fixtures", "__fixtures__", "__tests__", "__mocks__",
+    "screenshots",
+}
+CODE_SUFFIXES = {
+    ".swift", ".m", ".mm", ".h", ".dart", ".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs",
+    ".vue", ".svelte", ".html", ".htm", ".xib", ".storyboard",
+}
+RESOURCE_SUFFIXES = {".strings", ".stringsdict", ".xcstrings", ".arb"}
+CONFIG_NAMES = {
+    "package.json", "package-lock.json", "yarn.lock", "pnpm-lock.yaml", "podfile", "podfile.lock",
+    "cartfile", "cartfile.resolved", "project.pbxproj", "pubspec.yaml", "pubspec.lock", "app.json",
+    "app.config.js", "app.config.ts", "app.config.mjs", "config.xml", "eas.json", "store.json",
+    "app-store.json", "appstore.json", "metadata.json", "capacitor.config.json", "capacitor.config.ts",
+    "capacitor.config.js", "package.resolved", "gemfile",
+}
+NOTICE_PREFIX = ("privacy", "privacypolicy", "terms", "eula", "disclaimer", "legal", "parental")
+STORE_DIRS = {"metadata", "appstore", "app-store", "app_store", "store-metadata", "store_metadata", "store_listing"}
+STORE_COPY_FIELDS = {
+    "name", "appname", "displayname", "title", "subtitle", "description", "promotionaltext",
+    "releasenotes", "whatsnew", "keywords",
+}
+TEXT_LIMIT = 8 * 1024 * 1024
+DEBUG_NAME = re.compile(r"(?:^|[-_.])(?:debug|development|dev|local)(?:[-_.]|$)", re.I)
+TEST_NAME = re.compile(r"(?:[A-Za-z0-9](?:UI)?Tests\b|(?:^|[-_.])(?:test|tests|spec|specs)(?:[-_.]|$))")
+
+
+def relative_parts(path):
+    return tuple(part.lower() for part in PurePosixPath(path).parts)
+
+
+@dataclass(frozen=True)
+class Source:
+    absolute: Path
+    path: str
+    text: str = ""
+    data: dict = field(default_factory=dict)
+    scope: str = ""
+
+    @property
+    def name(self):
+        return self.absolute.name.lower()
+
+    @property
+    def suffix(self):
+        return self.absolute.suffix.lower()
+
+    @property
+    def parts(self):
+        return relative_parts(self.path)
+
+    @cached_property
+    def lines(self):
+        return tuple(self.text.splitlines())
+
+    def line(self, needle, default=1):
+        index = self.text.find(needle)
+        return self.line_at(index) if index >= 0 else default
+
+    @cached_property
+    def newline_offsets(self):
+        return tuple(match.start() for match in re.finditer("\n", self.text))
+
+    def line_at(self, index):
+        return bisect_right(self.newline_offsets, index - 1) + 1
+
+
+def is_metadata(source):
+    return bool(STORE_DIRS.intersection(source.parts[:-1])) or source.name in {
+        "store.json", "app-store.json", "appstore.json", "metadata.json",
+        "appstore-metadata.json", "app-store-metadata.json",
+    }
+
+
+def is_notice(source):
+    stem = source.name.replace("_", "").replace("-", "")
+    return source.suffix in {".txt", ".html", ".htm", ".md", ".json"} and stem.startswith(NOTICE_PREFIX)
+
+
+def is_config(source):
+    return (source.name in CONFIG_NAMES or
+            source.suffix in {".xcconfig", ".entitlements", ".plist", ".xcprivacy", ".storekit"})
+
+
+def load_source(path, rel, warnings):
+    source = Source(path, rel)
+    config = is_config(source)
+    metadata = is_metadata(source)
+    notice = is_notice(source)
+    icons = ((source.name == "contents.json" and path.parent.name.lower().endswith(".appiconset")) or
+             (source.name == "icon.json" and path.parent.name.lower().endswith(".icon")))
+    supported = (source.suffix in CODE_SUFFIXES | RESOURCE_SUFFIXES or config or metadata or notice or icons)
+    if not supported:
+        return None
+    if (metadata or notice) and source.suffix not in CODE_SUFFIXES | RESOURCE_SUFFIXES | {
+        ".txt", ".md", ".json", ".yaml", ".yml", ".plist", ".xml", ""
+    }:
+        return None
+
+    try:
+        with path.open("rb") as handle:
+            raw = handle.read(TEXT_LIMIT + 1)
+    except OSError:
+        warnings.append((rel, "unreadable"))
+        return None
+    if len(raw) > TEXT_LIMIT:
+        warnings.append((rel, "large"))
+        return None
+    suffix = source.suffix
+    is_plist = suffix in {".plist", ".xcprivacy", ".entitlements"}
+    is_json = suffix in {".json", ".xcstrings", ".arb", ".storekit"} or source.name == "package.resolved"
+    data = {}
+    text = ""
+    if not (is_plist and raw.startswith(b"bplist")):
+        encoding = "utf-16" if raw.startswith((b"\xff\xfe", b"\xfe\xff")) else "utf-8-sig"
+        try:
+            text = raw.decode(encoding)
+        except UnicodeError:
+            warnings.append((rel, "encoding"))
+            return None
+    try:
+        if is_plist:
+            data = plistlib.loads(raw)
+        elif is_json:
+            data = json.loads(text)
+    except (ValueError, TypeError, OverflowError, plistlib.InvalidFileException, RecursionError, ExpatError):
+        warnings.append((rel, "parse"))
+    return replace(source, text=text, data=data if isinstance(data, dict) else {})
+
+
+def project_files(root, warnings):
+    def inaccessible(error):
+        relative = os.path.relpath(error.filename or root, root)
+        warnings.append((Path(relative).as_posix(), "unreadable"))
+
+    for directory, directories, files in os.walk(root, onerror=inaccessible, followlinks=False):
+        directories[:] = sorted(
+            name for name in directories
+            if name.lower() not in IGNORE_DIRS and not TEST_NAME.search(name)
+            and not (Path(directory) / name).is_symlink()
+        )
+        for name in sorted(files):
+            if (name.startswith(".") or TEST_NAME.search(name) or
+                    name.lower().startswith(("test_", "mock_")) or
+                    Path(name).suffix.lower() in {".pem", ".key", ".p12", ".pfx", ".p8"}):
+                continue
+            path = Path(directory) / name
+            if path.is_symlink() or not path.is_file():
+                continue
+            source = load_source(path, path.relative_to(root).as_posix(), warnings)
+            if source is not None:
+                yield source
+
+
+def detect_frameworks(files):
+    frameworks = set()
+    native_files = False
+    native_ios = False
+    other_apple_os = False
+    for source in files:
+        if source.suffix in {".swift", ".m", ".mm"} or source.name in {"info.plist", "project.pbxproj", "privacyinfo.xcprivacy"}:
+            native_files = True
+        if "ios" in source.parts[:-1]:
+            native_ios = True
+        platforms = source.data.get("CFBundleSupportedPlatforms") if source.suffix == ".plist" else None
+        if isinstance(platforms, (list, tuple)):
+            ios_platform = any(str(value).lower() in {"iphoneos", "iphonesimulator"} for value in platforms)
+            native_ios = native_ios or ios_platform
+            other_apple_os = other_apple_os or bool(platforms and not ios_platform)
+        if source.name == "project.pbxproj" or source.suffix == ".xcconfig":
+            native_ios = native_ios or bool(re.search(r'\b(?:IPHONEOS_DEPLOYMENT_TARGET\s*=|SDKROOT\s*=\s*"?iphone(?:os|simulator))', source.text, re.I))
+            other_apple_os = other_apple_os or bool(re.search(r'\bSDKROOT\s*=\s*"?(?:macosx|watchos|appletvos|xros)\b', source.text, re.I))
+        if source.name in {"pubspec.yaml", "pubspec.lock"} and re.search(r"(?m)^\s*(?:flutter|in_app_purchase):", source.text):
+            frameworks.add("flutter")
+        if source.name == "package.json":
+            deps = {name for group in ("dependencies", "devDependencies", "peerDependencies")
+                    for name in mapping(source.data.get(group))}
+            if "react-native" in deps:
+                frameworks.add("react-native")
+            if "expo" in deps:
+                frameworks.add("expo")
+            if any(name.startswith("@capacitor/") for name in deps):
+                frameworks.add("capacitor")
+            if any(name == "cordova" or name.startswith("cordova-") for name in deps):
+                frameworks.add("cordova")
+        if source.name == "app.json" and isinstance(source.data.get("expo"), dict):
+            frameworks.add("expo")
+        if source.name.startswith("capacitor.config."):
+            frameworks.add("capacitor")
+        if source.name == "config.xml" and re.search(r"<widget\b", source.text, re.I):
+            frameworks.add("cordova")
+    if native_ios or (native_files and not other_apple_os):
+        frameworks.add("ios")
+    return tuple(name for name in ("ios", "flutter", "react-native", "expo", "capacitor", "cordova") if name in frameworks)
+
+
+def mapping(value):
+    return value if isinstance(value, dict) else {}
+
+
+def expo_plist(source):
+    app = mapping(source.data.get("expo") if "expo" in source.data else source.data)
+    ios = mapping(app.get("ios"))
+    if not ios and "expo" not in source.data:
+        return None
+    values = dict(mapping(ios.get("infoPlist") or app.get("infoPlist")))
+    for name, key in (("name", "CFBundleDisplayName"), ("displayName", "CFBundleDisplayName"),
+                      ("version", "CFBundleShortVersionString"), ("privacyPolicyUrl", "PrivacyPolicyURL")):
+        if name in app:
+            values.setdefault(key, app[name])
+    if "usesNonExemptEncryption" in mapping(ios.get("config")):
+        values.setdefault("ITSAppUsesNonExemptEncryption", ios["config"]["usesNonExemptEncryption"])
+    if any(item in app or item in ios for item in ("splash", "splashScreen")):
+        values.setdefault("UILaunchScreen", {})
+    if "supportsTablet" in ios:
+        values.setdefault("UIDeviceFamily", [1, 2] if ios["supportsTablet"] else [1])
+    if "requireFullScreen" in ios:
+        values.setdefault("UIRequiresFullScreen", ios["requireFullScreen"])
+    plugins = app.get("plugins")
+    if isinstance(plugins, list):
+        for plugin in plugins:
+            if not isinstance(plugin, list) or len(plugin) != 2 or not isinstance(plugin[0], str):
+                continue
+            options = mapping(plugin[1])
+            for option, purpose in EXPO_PURPOSE_OPTIONS.get(plugin[0], {}).items():
+                if option in options:
+                    values.setdefault(purpose, options[option])
+    return replace(source, data=values)
+
+
+EXPO_PURPOSE_OPTIONS = {
+    "expo-camera": {"cameraPermission": "NSCameraUsageDescription", "microphonePermission": "NSMicrophoneUsageDescription"},
+    "expo-image-picker": {"cameraPermission": "NSCameraUsageDescription", "photosPermission": "NSPhotoLibraryUsageDescription",
+                          "microphonePermission": "NSMicrophoneUsageDescription"},
+    "expo-media-library": {"photosPermission": "NSPhotoLibraryUsageDescription", "savePhotosPermission": "NSPhotoLibraryAddUsageDescription"},
+    "expo-location": {"locationWhenInUsePermission": "NSLocationWhenInUseUsageDescription",
+                      "locationAlwaysAndWhenInUsePermission": "NSLocationAlwaysAndWhenInUseUsageDescription"},
+    "expo-tracking-transparency": {"userTrackingPermission": "NSUserTrackingUsageDescription"},
+    "expo-contacts": {"contactsPermission": "NSContactsUsageDescription"},
+    "expo-calendar": {"calendarPermission": "NSCalendarsUsageDescription"},
+    "expo-av": {"microphonePermission": "NSMicrophoneUsageDescription"},
+    "expo-audio": {"microphonePermission": "NSMicrophoneUsageDescription"},
+}
+
+
+BUILD_ASSIGNMENT = re.compile(r'^\s*"?([A-Za-z][A-Za-z0-9_]+)"?\s*=\s*(.*?)\s*;?\s*$', re.M)
+BUILD_CONFIGURATION = re.compile(
+    r'isa\s*=\s*XCBuildConfiguration;(?:(?!isa\s*=).)*?buildSettings\s*=\s*\{(.*?)\n\s*\};\s*name\s*=\s*"?([^;"\n]+)',
+    re.S,
+)
+BUILD_FIELDS = {
+    "MARKETING_VERSION": "CFBundleShortVersionString",
+    "IPHONEOS_DEPLOYMENT_TARGET": "MinimumOSVersion",
+    "TARGETED_DEVICE_FAMILY": "UIDeviceFamily",
+}
+
+
+def build_value(value):
+    value = value.rstrip(";").strip().strip('"')
+    if value in {"YES", "NO", "true", "false"}:
+        return value in {"YES", "true"}
+    return value
+
+
+def build_plists(source):
+    if source.suffix == ".xcconfig":
+        if DEBUG_NAME.search(source.name):
+            return []
+        chunks = [source.text]
+    else:
+        chunks = BUILD_CONFIGURATION.findall(source.text)
+        chunks = [body for body, config in chunks if not DEBUG_NAME.search(config)]
+        if not chunks and "XCBuildConfiguration" not in source.text:
+            chunks = [source.text]
+    projections = []
+    for chunk in chunks:
+        settings = {key: build_value(value) for key, value in BUILD_ASSIGNMENT.findall(chunk)}
+        if not any(key.startswith("INFOPLIST_KEY_") for key in settings) and not settings.get("GENERATE_INFOPLIST_FILE"):
+            continue
+        projected = {key[len("INFOPLIST_KEY_"):]: value
+                     for key, value in settings.items() if key.startswith("INFOPLIST_KEY_")}
+        if projected.pop("UILaunchScreen_Generation", False):
+            projected["UILaunchScreen"] = {}
+        for setting, key in BUILD_FIELDS.items():
+            if setting in settings:
+                projected.setdefault(key, settings[setting])
+        if "UIDeviceFamily" in projected and isinstance(projected["UIDeviceFamily"], str):
+            projected["UIDeviceFamily"] = [int(item.strip()) for item in projected["UIDeviceFamily"].split(",") if item.strip().isdigit()]
+        hint = settings.get("INFOPLIST_FILE")
+        projections.append((replace(source, data=projected), hint if isinstance(hint, str) else ""))
+    return projections
+
+
+def parent_scope(source):
+    parent = PurePosixPath(source.path).parent
+    if parent.name.lower() in {"resources", "supporting files", "supportingfiles"}:
+        parent = parent.parent
+    return "" if parent == PurePosixPath(".") or str(parent).lower() in {"ios", "platforms/ios"} else str(parent)
+
+
+def extension_info(source):
+    kind = source.data.get("CFBundlePackageType")
+    return any(key in source.data for key in ("NSExtension", "NSExtensionPointIdentifier")) or (
+        isinstance(kind, str) and not kind.startswith(("$(", "${")) and kind not in {"APPL", ""}
+    )
+
+
+class Project:
+    def __init__(self, root):
+        self.root = root
+        self.warnings = []
+        raw_files = list(project_files(root, self.warnings))
+        build_files = [source for source in raw_files if source.name == "project.pbxproj" or source.suffix == ".xcconfig"]
+        plist_names = {"info.plist"}
+        for source in build_files:
+            for key, value in BUILD_ASSIGNMENT.findall(source.text):
+                if key == "INFOPLIST_FILE":
+                    plist_names.add(PurePosixPath(str(build_value(value)).replace("\\", "/")).name.lower())
+        info = [source for source in raw_files if source.name in plist_names or
+                (source.name.endswith("-info.plist") and not DEBUG_NAME.search(source.name))]
+        scoped_dirs = {parent_scope(source) for source in info} - {""}
+        self.extension_scopes = {parent_scope(source) for source in info if extension_info(source)} - {""}
+        ordered_scopes = sorted(scoped_dirs, key=lambda item: (-len(item), item))
+
+        def scoped(source):
+            return replace(source, scope=next((scope for scope in ordered_scopes
+                                             if source.path.startswith(scope + "/")), ""))
+        self.files = tuple(scoped(source) for source in raw_files)
+        self.frameworks = detect_frameworks(self.files)
+        self.ios = bool(self.frameworks)
+        self.code = tuple(source for source in self.files if source.suffix in CODE_SUFFIXES
+                          and not is_metadata(source) and not is_config(source))
+        self.metadata = tuple(source for source in self.files if is_metadata(source))
+        surfaces = {source.path for source in (*self.code, *self.metadata)}
+        self.ui = tuple(source for source in self.files if source.path in surfaces or
+                        source.suffix in RESOURCE_SUFFIXES or is_notice(source))
+        self.configs = tuple(source for source in self.files if is_config(source))
+        self.manifests = tuple(source for source in self.files if source.name == "privacyinfo.xcprivacy")
+        self.icons = tuple(source for source in self.files
+                           if source.name == "contents.json" and source.absolute.parent.name.lower().endswith(".appiconset"))
+        self.composer_icons = tuple(source for source in self.files
+                                    if source.name == "icon.json" and source.data
+                                    and source.absolute.parent.name.lower().endswith(".icon"))
+        info_paths = {item.path for item in info}
+        self.plists = [source for source in self.files if source.path in info_paths]
+        self.app_plists = [source for source in self.plists if not extension_info(source)]
+
+        for source in self.configs:
+            if source.name == "app.json":
+                projected = expo_plist(source)
+                if projected:
+                    self.plists.append(projected)
+                    self.app_plists.append(projected)
+            elif source.name == "project.pbxproj" or source.suffix == ".xcconfig":
+                for projected, hint in build_plists(source):
+                    exact = next((item for item in self.plists if hint and item.name ==
+                                  PurePosixPath(hint.replace("\\", "/")).name.lower() and
+                                  (hint.endswith(item.path) or hint.endswith("/" + str(PurePosixPath(item.path))))), None)
+                    if exact is None and hint:
+                        tail = "/".join(PurePosixPath(hint.replace("\\", "/")).parts[-2:])
+                        exact = next((item for item in self.plists if item.path.endswith(tail)), None)
+                    if exact is None and len(self.app_plists) == 1 and source.suffix == ".xcconfig":
+                        exact = self.app_plists[0]
+                    if exact is not None:
+                        projected = replace(projected, scope=exact.scope, data={**exact.data, **projected.data})
+                        self.plists.remove(exact)
+                        if exact in self.app_plists:
+                            self.app_plists.remove(exact)
+                    self.plists.append(projected)
+                    if not extension_info(projected):
+                        self.app_plists.append(projected)
+        self.anchor = next(iter(self.app_plists or self.configs or self.code), Source(root, "."))
+
+    def related(self, source, candidates):
+        if source.scope:
+            scoped = tuple(item for item in candidates if item.scope == source.scope)
+            shared = tuple(item for item in candidates if not item.scope)
+            if source.scope in self.extension_scopes:
+                return scoped
+            return scoped + shared
+        return tuple(item for item in candidates if item.scope not in self.extension_scopes)
+
+
+# Match credential shapes in report strings and paths without keeping fragments.
+REDACT = re.compile(
+    r"(?:sk_(?:live|test|prod)_|rk_live_)[A-Za-z0-9_-]+|sk-(?:proj-|ant-)?[A-Za-z0-9_-]{12,}|"
+    r"AIza[A-Za-z0-9_-]{10,}|(?:gh[pousr]_|github_pat_)[A-Za-z0-9_]{10,}|"
+    r"(?:AKIA|ASIA)[A-Z0-9]{12,}|xox[baprs]-[A-Za-z0-9-]{8,}|"
+    r"eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+|"
+    r"-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z ]*PRIVATE KEY-----|"
+    r"(?i:bearer\s+)[A-Za-z0-9._~+/=-]{8,}|"
+    r"(?i:(?:api[_-]?key|client[_-]?secret|password|access[_-]?token|refresh[_-]?token)"
+    r"[\s\"']*[:=][\s\"']*)[^\s\"',;&]{4,}"
+)
+CONTROL = re.compile(r"[\x00-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]")
+
+
+def safe_text(text):
+    return CONTROL.sub(" ", REDACT.sub("[REDACTED]", text))
+
+
+PERMISSION_LABELS = {
+    "NSCameraUsageDescription": ("相机", "Camera"),
+    "NSPhotoLibraryUsageDescription": ("读取照片", "Photo library access"),
+    "NSPhotoLibraryAddUsageDescription": ("保存照片", "Photo library additions"),
+    "NSMicrophoneUsageDescription": ("麦克风", "Microphone"),
+    "NSLocationWhenInUseUsageDescription": ("使用期间定位", "Location while in use"),
+    "NSLocationAlwaysAndWhenInUseUsageDescription": ("后台定位", "Background location"),
+    "NSLocationAlwaysUsageDescription": ("持续定位", "Continuous location"),
+    "NSContactsUsageDescription": ("通讯录", "Contacts"),
+    "NSCalendarsUsageDescription": ("日历", "Calendar"),
+    "NSCalendarsFullAccessUsageDescription": ("日历完整访问", "Full calendar access"),
+    "NSCalendarsWriteOnlyAccessUsageDescription": ("日历只写访问", "Write-only calendar access"),
+    "NSBluetoothAlwaysUsageDescription": ("蓝牙", "Bluetooth"),
+    "NSBluetoothPeripheralUsageDescription": ("蓝牙外设", "Bluetooth peripherals"),
+    "NSUserTrackingUsageDescription": ("跨应用追踪授权", "App tracking authorization"),
+    "NSHealthShareUsageDescription": ("读取健康数据", "Reading health data"),
+    "NSHealthUpdateUsageDescription": ("写入健康数据", "Writing health data"),
+}
+
+
+def make_review_notes(project, lang):
+    zh = lang == "zh"
+    notes = [
+        "# App Store Connect 审核备注草稿" if zh else "# App Store Connect Review Notes Draft",
+        "",
+        "提交前请用实际构建结果填写方括号，并删除不适用项。" if zh else
+        "Fill each bracket from the actual build and remove entries that do not apply before submission.",
+        "",
+        "## 测试账号" if zh else "## Test account",
+        "- 账号 [填写专用测试账号]" if zh else "- Account [enter a dedicated review account]",
+        "- 密码 [在 App Store Connect 专用栏填写]" if zh else "- Password [enter in the dedicated App Store Connect field]",
+        "- 验证码、角色和地区 [填写测试访问步骤或说明无需登录]" if zh else
+        "- Verification, role, and region [give access steps or explain that sign-in is unnecessary]",
+        "",
+        "## 功能说明" if zh else "## Features",
+        "- [说明本次提交新增或变更的功能、入口和可验证结果]" if zh else
+        "- [Describe features added or changed, navigation, and expected outcomes]",
+        "- [注明审核所需的设备、数据或前置步骤]" if zh else
+        "- [List any required hardware, data, or setup steps]",
+        "",
+        "## 权限及用途" if zh else "## Permissions and purposes",
+    ]
+    detected = {}
+    for key, file, line in permission_usage(project):
+        detected.setdefault(key, file)
+    for file in project.plists:
+        for key in PERMISSION_LABELS.keys() & file.data.keys():
+            detected.setdefault(key, file)
+    if not detected:
+        notes.append("- [填写构建中实际请求的权限和用途，或核实没有权限请求]" if zh else
+                     "- [List permissions and purposes in the build, or verify that none are requested]")
+    for key, file in sorted(detected.items()):
+        name = PERMISSION_LABELS.get(key, (key, key))[0 if zh else 1]
+        relevant = project.related(file, project.plists)
+        value = next((item.data[key] for item in relevant
+                      if isinstance(item.data.get(key), str) and item.data[key].strip()), None)
+        if value:
+            notes.append(f"- {name} ({key}) — {safe_text(value)[:180]}")
+        else:
+            action = "[填写用途及触发步骤]" if zh else "[enter purpose and steps that trigger the prompt]"
+            notes.append(f"- {name} ({key}) — {action}")
+    purchase = find_purchase(project)
+    notes.extend(["", "## 内购和恢复购买" if zh else "## Purchases and restoration"])
+    if purchase:
+        source, line = purchase
+        location = f"{safe_text(source.path)}:{line}"
+        notes.append(f"- 本地发现内购集成迹象（{location}）。" if zh else
+                     f"- Local purchase integration marker at {location}.")
+        notes.append("- [填写商品 ID、沙盒购买步骤、恢复入口和预期结果]" if zh else
+                     "- [Provide product IDs, sandbox purchase steps, restore path, and expected outcome]")
+    else:
+        notes.append("- [核实是否有内购；如有，补充商品、购买与恢复步骤]" if zh else
+                     "- [Verify whether the build has purchases. If applicable, provide products and purchase and restore steps]")
+    return "\n".join(notes)
+
+
+APPEAL_EVIDENCE = {
+    "2.1": ("[填设备和系统版本、审核账号、入口和逐步复现或验证结果]；[附崩溃日志或测试视频的准确时间点]",
+            "[Enter device and OS, review access, exact navigation, and reproduced or verified results]. [Attach a crash log or a timestamped test recording]"),
+    "2.3": ("[填商店地区、语言及修改的字段]；[附旧版与新版截图、文案、对应功能入口]",
+            "[Enter storefront, locale, and affected metadata fields]. [Attach before-and-after copy or screenshots and the matching feature path]"),
+    "3.1.1": ("[填购买项目类型、适用 storefront 和支付路径]；[填商品 ID、恢复步骤或适用权益凭证]",
+              "[Enter the goods type, storefronts, and payment path]. [Provide product IDs, restore steps, or evidence of applicable entitlements]"),
+    "3.1.2": ("[填订阅商品 ID、价格周期、续费及取消文案]；[附支付前截图、隐私政策和条款链接]",
+              "[Enter subscription product IDs, billing periods, and renewal and cancellation copy]. [Attach the pre-purchase screen and links to privacy and terms]"),
+    "4.2": ("[填从启动到完成核心任务的步骤]；[附能展示独立功能与使用结果的视频时间点]",
+            "[Enter steps from launch to the core task]. [Attach timestamps showing the app’s distinct functionality and its outcome]"),
+    "4.3": ("[填 Apple 指出的关联应用或包 ID]；[写明经核实的功能差异、受众或授权依据并附对照证据]",
+            "[Enter related apps or bundle IDs named by Apple]. [Describe verified functional, audience, or licensing distinctions and attach comparisons]"),
+    "4.8": ("[填主账号登录路径和每种登录方式]；[附等效选项的实机证据、隐私实践或适用例外依据]",
+            "[Enter the primary account flow and its sign-in options]. [Attach device evidence, privacy practices for the equivalent option, or evidence for an exception]"),
+    "5.1.1": ("[填数据类型、用途、权限触发点和政策链接]；[附权限提示或账号删除入口及验证结果]",
+              "[List data types, purposes, permission triggers, and policy URLs]. [Attach prompts or the account deletion path and verification results]"),
+}
+
+
+def make_appeal(code, lang):
+    if code not in APPEAL_EVIDENCE:
+        raise ValueError("Unsupported appeal guideline: " + safe_text(code))
+    evidence_zh, evidence_en = APPEAL_EVIDENCE[code]
+    if lang == "zh":
+        return "\n".join([
+            f"# {code} 回复或申诉草稿",
+            "",
+            "用已核实的信息替换方括号。根据实际情况选择说明已修复的问题，或请求复核；请先确认附件可访问。",
+            "",
+            "App Review 团队，您好。",
+            f"- 审核记录 [填 App 名称、版本、构建号、拒审日期及审核消息中的 {code} 问题]。",
+            "- 本次回复 [填已经验证的改动、对应构建，或需要复核的具体事实与理由]。",
+            f"- 验证材料 {evidence_zh}。",
+            "- 请求 [填希望复核的构建与入口，或需要明确的问题]。",
+            "- 联系方式 [填本次提交的联系人]。",
+        ])
+    return "\n".join([
+        f"# {code} Review Reply or Appeal Draft",
+        "",
+        "Replace every bracket with verified information. Choose whether to describe a verified fix or request reconsideration, and confirm that attachments are accessible.",
+        "",
+        "Hello App Review team,",
+        f"- Review record [enter app name, version, build, rejection date, and the {code} issue from the review message].",
+        "- Response [enter verified changes and the matching build, or the specific verified facts supporting reconsideration].",
+        f"- Evidence {evidence_en}.",
+        "- Request [enter the build and flow to reconsider, or the point you would like clarified].",
+        "- Contact [enter the submission contact].",
+    ])
+
+
+WARNING_LABELS = {
+    "unreadable": ("文件或目录无法读取", "File or directory could not be read"),
+    "large": ("超过 8 MiB 的扫描上限", "File exceeds the 8 MiB scan limit"),
+    "encoding": ("文本不能按 UTF-8 或带 BOM 的 UTF-16 解码", "Text could not be decoded as UTF-8 or BOM-marked UTF-16"),
+    "parse": ("结构化配置无法解析", "Structured configuration could not be parsed"),
+    "framework": ("未识别到支持的 iOS 或跨平台工程", "No supported iOS or cross-platform project was identified"),
+}
+
+
+def scan(project_dir, lang="zh", review_notes=False, appeal=None):
+    """Scan a local directory without modifying it or making network requests."""
+    root = Path(project_dir).expanduser().resolve()
+    if not root.is_dir():
+        raise NotADirectoryError(root)
+    project = Project(root)
+    if not project.ios:
+        project.warnings.append((".", "framework"))
+
+    findings = []
+    seen = set()
+    catalog = rules_catalog()
+
+    def emit(number, file, line=1, detail_en="", detail_zh=""):
+        rule = catalog[number - 1]
+        file_path = safe_text(file.path)
+        line = max(1, line)
+        detail = safe_text(detail_zh if lang == "zh" else detail_en)
+        summary = rule["description"][lang] + (" " + detail if detail else "")
+        identity = (number, file_path, line, summary)
+        if identity in seen:
+            return
+        seen.add(identity)
+        findings.append({
+            "id": rule["id"], "severity": rule["severity"], "guideline": rule["guideline"],
+            "category": rule["category"], "title": rule["title"][lang],
+            "file": file_path, "line": line, "location": f"{file_path}:{line}",
+            "summary": summary, "fix": rule["fix"][lang],
+        })
+
+    if project.ios:
+        run_rules(project, emit)
+    counts = {severity: sum(item["severity"] == severity for item in findings)
+              for severity in ("blocker", "warn", "info")}
+    findings.sort(key=lambda item: (item["id"], item["file"], item["line"], item["summary"]))
+    report = {
+        "tool": "pivlu-preflight", "lang": lang, "disclaimer": DISCLAIMER[lang],
+        "frameworks": list(project.frameworks), "files_scanned": len(project.files),
+        "counts": counts, "findings": findings,
+        "diagnostics": [{"file": safe_text(path), "message": WARNING_LABELS[kind][0 if lang == "zh" else 1]}
+                        for path, kind in project.warnings],
+    }
+    if review_notes:
+        report["review_notes"] = make_review_notes(project, lang)
+    if appeal:
+        report["appeal"] = make_appeal(appeal, lang)
+    return report
+
+
+FRAMEWORK_LABELS = {
+    "ios": "iOS (Swift/Objective-C)", "flutter": "Flutter", "react-native": "React Native",
+    "expo": "Expo", "capacitor": "Capacitor", "cordova": "Cordova",
+}
+
+
+def render(report, format="text"):
+    if format == "json":
+        return json.dumps(report, ensure_ascii=False, indent=2)
+    zh = report["lang"] == "zh"
+    markdown = format == "md"
+    counts = report["counts"]
+    heading = "Pivlu · App Store 上架预检" if zh else "Pivlu · App Store Preflight"
+    frameworks = ", ".join(FRAMEWORK_LABELS[name] for name in report["frameworks"])
+    labels = ("框架", "扫描文件", "扫描提示", "改法", "未匹配到规则。") if zh else (
+        "Frameworks", "Files scanned", "Scan diagnostics", "Fix", "No rules matched."
+    )
+    lines = [
+        ("# " if markdown else "") + heading,
+        "",
+        ("> " if markdown else "") + report["disclaimer"],
+        "",
+        f"{labels[0]}: {frameworks or ('未识别' if zh else 'unknown')} · {labels[1]}: {report['files_scanned']}",
+        f"{counts['blocker']} blocker · {counts['warn']} warn · {counts['info']} info",
+        "",
+    ]
+    for item in report["findings"]:
+        location = item["location"].replace("`", "'") if markdown else item["location"]
+        finding = f"[{item['severity']}] {item['id']} · {item['title']}"
+        lines.extend([
+            ("### " if markdown else "") + finding,
+            (f"`{location}`" if markdown else location) + f" · Apple {item['guideline']}",
+            "",
+            item["summary"],
+            f"{labels[3]}: {item['fix']}",
+            "",
+        ])
+    if not report["findings"]:
+        lines += [labels[4], ""]
+    if report["diagnostics"]:
+        lines += [("## " if markdown else "") + labels[2], ""]
+        for item in report["diagnostics"]:
+            lines.append(f"- {item['file']}: {item['message']}")
+        lines.append("")
+    for key in ("review_notes", "appeal"):
+        if key in report:
+            draft = report[key]
+            lines.extend([draft if markdown else re.sub(r"(?m)^#+ ", "", draft), ""])
+    return "\n".join(lines).rstrip()
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=DISCLAIMER["en"])
+    parser.add_argument("project_dir", type=Path)
+    parser.add_argument("--format", choices=("text", "json", "md"), default="text")
+    parser.add_argument("--strict", action="store_true", help="Return 1 when warnings are present.")
+    parser.add_argument("--review-notes", action="store_true", help="Include a draft for App Store Connect.")
+    parser.add_argument("--appeal", choices=tuple(APPEAL_EVIDENCE), metavar="GUIDELINE",
+                        help="Include a reply draft. Supported: " + ", ".join(APPEAL_EVIDENCE))
+    parser.add_argument("--lang", choices=("zh", "en"), default="zh")
+    args = parser.parse_args(argv)
+    try:
+        report = scan(args.project_dir, args.lang, args.review_notes, args.appeal)
+    except (OSError, RuntimeError):
+        parser.error("project_dir must be an accessible local directory")
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace")
+    print(render(report, args.format))
+    if report["counts"]["blocker"]:
+        return 2
+    return 1 if args.strict and report["counts"]["warn"] else 0
+
+# Detection runs on source offsets so findings can point to the original lines.
+_SOURCE_COMMENTS = re.compile(
+    r"""(?P<string>(?<!\\)(?:"""
+    r'""".*?(?:"""|\Z)|\x27\x27\x27.*?(?:\x27\x27\x27|\Z)'
+    r'|"(?:\\.|[^"\\\r\n])*"?|\x27(?:\\.|[^\x27\\\r\n])*\x27?'
+    r'|\x60(?:\\.|[^\x60\\])*\x60?))|(?P<comment>/\*.*?(?:\*/|\Z)|//[^\n]*)',
+    re.DOTALL,
+)
+_DEBUG_DIRECTIVE = re.compile(r"^\s*#(if|elseif|else|endif)\b\s*(.*)")
+_URL = r"https?://[^\s\"'()<>\]\x60]+"
+_PLACEHOLDER = re.compile(
+    r"\blorem\s+ipsum\b|\bcoming\s+soon\b|\bTBD\b|\b(?:TODO|FIXME)\s*:|"
+    r"敬请期待|敬請期待|测试文案|測試文案", re.I
+)
+_PURPOSE_PLACEHOLDER = re.compile(
+    r"\b(?:lorem ipsum|coming soon|todo|fixme|tbd|placeholder|changeme|replace me|"
+    r"usage description goes here|purpose string goes here|insert description)\b|占位|测试文案",
+    re.I,
+)
+_REASON_APIS = {
+    "UserDefaults": r"\b(?:UserDefaults|NSUserDefaults)\s*(?:[.(]|\b)|\bCFPreferences(?:Copy|Set)AppValue\b",
+    "FileTimestamp": (
+        r"\b(?:NSFileModificationDate|NSFileCreationDate|creationDateKey|contentModificationDateKey|"
+        r"attributeModificationDateKey)\b|\b(?:fstat|lstat|fstatat|getattrlist|fgetattrlist)\s*\("
+        r"|(?<![.\w])stat\s*\(\s*[^\n,]+,"
+    ),
+    "SystemBootTime": r"\b(?:systemUptime|mach_absolute_time|mach_continuous_time)\b",
+    "DiskSpace": (
+        r"\b(?:diskSpace|NSFileSystemFreeSize|NSFileSystemSize|volumeAvailableCapacity(?:ForImportantUsage|"
+        r"ForOpportunisticUsage)?(?:Key)?|volumeTotalCapacity(?:Key)?|statfs|fstatfs|statvfs)\b"
+    ),
+    "ActiveKeyboards": r"\b(?:activeInputModes|UITextInputMode\.activeInputModes)\b",
+}
+_PERMISSION_APIS = (
+    ("NSCameraUsageDescription",
+     r"\b(?:AVMediaTypeVideo|AVCaptureDevice\s*\.\s*(?:default|DiscoverySession)|"
+     r"AVCaptureDeviceInput\s*\(|UIImagePickerControllerSourceTypeCamera|"
+     r"(?:\.sourceType\s*=\s*)\.camera|Camera(?:View)?\s*\.\s*(?:requestCameraPermissions?Async|"
+     r"requestCameraPermission)|useCameraPermissions\s*\(|requestCameraPermissions?\s*\(|"
+     r"launchCamera(?:Async)?\s*\(|ImageSource\.camera\b|Permission\.camera\s*\.\s*request)|"
+     r"AVCaptureDevice[\s\S]{0,100}?requestAccess[\s\S]{0,80}?\.video\b"),
+    ("NSPhotoLibraryUsageDescription",
+     r"\bPHPhotoLibrary\s*\.\s*requestAuthorization\s*(?:\{|\((?!\s*for\s*:\s*\.addOnly))"
+     r"|\b(?:PHAsset\s*\.\s*fetchAssets|UIImagePickerControllerSourceTypePhotoLibrary|"
+     r"requestMediaLibraryPermissions?Async|requestPhotoLibraryPermissions?|MediaLibrary\.requestPermissionsAsync|"
+     r"launchImageLibrary(?:Async)?|ImageSource\.gallery|Permission\.photos\s*\.\s*request)\b"
+     r"|\.sourceType\s*=\s*\.photoLibrary\b"),
+    ("NSPhotoLibraryAddUsageDescription",
+     r"\b(?:UIImageWriteToSavedPhotosAlbum|UISaveVideoAtPathToSavedPhotosAlbum|"
+     r"PHPhotoLibrary\s*\.\s*requestAuthorization\s*\(\s*for\s*:\s*\.addOnly|"
+     r"MediaLibrary\s*\.\s*saveToLibraryAsync|Permission\.photosAddOnly\s*\.\s*request)\b"),
+    ("NSMicrophoneUsageDescription",
+     r"\b(?:AVMediaTypeAudio|AVAudioRecorder|requestRecordPermission|AVAudioApplication\.requestRecordPermission|"
+     r"Audio\.requestPermissionsAsync|requestMicrophonePermissions?Async|"
+     r"useMicrophonePermissions|Permission\.microphone\s*\.\s*request)\b"
+     r"|AVCaptureDevice[\s\S]{0,100}?requestAccess[\s\S]{0,80}?\.audio\b"
+     r"|getUserMedia\s*\(\s*\{[^}]{0,100}\baudio\s*:\s*true"),
+    ("NSLocationWhenInUseUsageDescription",
+     r"\b(?:requestWhenInUseAuthorization|requestForegroundPermissionsAsync|"
+     r"Geolocator\.requestPermission|Permission\.locationWhenInUse\s*\.\s*request|"
+     r"locationManager\s*\.\s*(?:requestLocation|startUpdatingLocation))\b"),
+    ("NSLocationAlwaysAndWhenInUseUsageDescription",
+     r"\b(?:requestAlwaysAuthorization|requestBackgroundPermissionsAsync|"
+     r"Permission\.locationAlways\s*\.\s*request)\b"),
+    ("NSContactsUsageDescription",
+     r"\b(?:CNContactStore|Contacts\.requestPermissionsAsync|Contacts\.getContactsAsync|"
+     r"Permission\.contacts\s*\.\s*request|FlutterContacts\.requestPermission)\b"),
+    ("NSCalendarsUsageDescription",
+     r"\b(?:EKEntityTypeEvent|requestAccess\s*\(\s*to\s*:\s*\.event|"
+     r"Calendar\.requestCalendarPermissionsAsync|Permission\.calendar\s*\.\s*request)\b"),
+    ("NSCalendarsFullAccessUsageDescription", r"\brequestFullAccessToEvents\b"),
+    ("NSCalendarsWriteOnlyAccessUsageDescription", r"\brequestWriteOnlyAccessToEvents\b"),
+    ("NSBluetoothAlwaysUsageDescription",
+     r"\b(?:CBCentralManager|CBPeripheralManager|BleManager|BluetoothLe|"
+     r"Permission\.bluetooth(?:Connect|Scan)?\s*\.\s*request)\b"),
+    ("NSUserTrackingUsageDescription",
+     r"\b(?:ATTrackingManager\s*\.\s*requestTrackingAuthorization|"
+     r"requestTrackingAuthorizationWithCompletionHandler|requestTrackingPermissionsAsync|"
+     r"AppTrackingTransparency\s*\.\s*requestTrackingAuthorization)\b"),
+)
+_PERMISSION_ALTERNATIVES = {
+    "NSLocationAlwaysAndWhenInUseUsageDescription": ("NSLocationAlwaysUsageDescription",),
+    "NSCalendarsUsageDescription": ("NSCalendarsFullAccessUsageDescription",
+                                    "NSCalendarsWriteOnlyAccessUsageDescription"),
+    "NSBluetoothAlwaysUsageDescription": ("NSBluetoothPeripheralUsageDescription",),
+}
+_SOCIAL_LOGIN = (
+    r"\b(?:GoogleSignIn|GIDSignIn|google_sign_in|GoogleSignin|@react-native-google-signin/google-signin|"
+    r"FBSDKLoginKit|react-native-fbsdk-next|flutter_facebook_auth|FacebookAuth|Auth0|auth0_flutter|"
+    r"react-native-auth0|KakaoSDKAuth|KakaoSDKUser|KakaoLogin|kakao_flutter_sdk_user|kakao_flutter_sdk|"
+    r"WXAuthReq|SendAuthReq|WeChatOAuth|fluwx\.sendWeChatAuth|"
+    r"LoginManager\.logInWithPermissions|OAuthProvider\s*\(\s*['\"](?:google|facebook)\.com)\b"
+)
+_APPLE_LOGIN = (
+    r"\b(?:ASAuthorizationAppleIDProvider|SignInWithAppleButton|sign_in_with_apple|"
+    r"expo-apple-authentication|AppleAuthentication\.signInAsync|appleAuth\.performRequest|"
+    r"OAuthProvider\s*\(\s*['\"]apple\.com)\b"
+)
+_SIGNUP = (
+    r"\b(?:signUp(?:WithEmail(?:AndPassword)?)?|createAccount|registerUser|"
+    r"createUserWithEmailAndPassword|SignUpScreen|RegistrationScreen)\s*(?:\(|[({<])"
+    r"|\b(?:signup|sign-up|sign_up|create-account|register-user)(?=/|['\"\x60?])"
+    r"|(?:创建账号|创建账户|注册账号|建立帳號)"
+)
+_DELETE = (
+    r"\b(?:deleteAccount|deleteUser|closeAccount|removeAccount|AccountDeletionScreen|"
+    r"DeleteAccountView)\s*(?:\(|[({<])|\b(?:delete-account|delete_account|close-account)(?=/|['\"\x60?])"
+    r"|\bdelete (?:my|your) account\b|删除(?:我的)?(?:账号|帐户|账户)|刪除帳戶"
+)
+_PURCHASE = (
+    r"\b(?:StoreKit|SKPaymentQueue|SKProductsRequest|SKProduct|RevenueCat|Adapty|"
+    r"in_app_purchase|react-native-purchases|react-native-iap|expo-in-app-purchases|"
+    r"cordova-plugin-purchase|purchasePackage|purchaseProduct|Product\.products|import\s+Purchases)\b"
+    r"|\bPurchases\s*\."
+)
+_RESTORE = r"\b(?:restorePurchases|restoreCompletedTransactions|AppStore\s*\.\s*sync)\s*\(|\brestoreCompletedTransactions\s*\]"
+_TRACKER = (
+    r"\b(?:IDFA|advertisingIdentifier|ASIdentifierManager|AppsFlyer(?:Lib|Framework)?|react-native-appsflyer|"
+    r"AdjustSdk|adjust_sdk|import\s+Adjust|FBSDKCoreKit|FacebookSDK|react-native-fbsdk-next|"
+    r"GoogleMobileAds|GADMobileAds|google_mobile_ads|react-native-google-mobile-ads|"
+    r"AdMob|UnityAds|AppLovin|ironSource)\b|['\"]Adjust['\"]|\bAdjust\s*\.\s*(?:initSdk|appDidLaunch|trackEvent)"
+)
+_ATT_REQUEST = _PERMISSION_APIS[-1][1]
+_HEALTH = r"\b(?:HealthKit|HKHealthStore|requestHealthPermissions|react-native-health|react-native-healthkit)\b"
+_AI_PROVIDER = (
+    r"\b(?:api\.openai\.com|api\.anthropic\.com|generativelanguage\.googleapis\.com|"
+    r"(?:dashscope(?:-intl)?|bailian)\.aliyuncs\.com|"
+    r"(?:OpenAI|Anthropic|GoogleGenerativeAI|GeminiClient|DashScope)\s*\(|"
+    r"@anthropic-ai/sdk|@google/generative-ai|@google/genai|openai_dart|"
+    r"\b(?:import|from|require)\s*\(?\s*['\"]openai['\"])"
+)
+_BAD_SECRET = re.compile(
+    r"(?<![\w-])(?:sk_(?:live|prod)_[a-zA-Z0-9_-]{12,}|"
+    r"sk-(?:proj-|ant-)?[a-zA-Z0-9_-]{25,}|rk_live_[a-zA-Z0-9_-]{12,}|"
+    r"AIza[a-zA-Z0-9_-]{35}|gh[pousr]_[a-zA-Z0-9]{24,}|github_pat_[a-zA-Z0-9_]{30,}|"
+    r"AKIA[A-Z0-9]{16}|xox[baprs]-[a-zA-Z0-9-]{16,})\b"
+    r"|-----BEGIN (?:ENCRYPTED |RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----"
+)
+_LOCAL_HOST = re.compile(
+    r"(?:['\"\x60]|[=:]\s*)(?:localhost|0\.0\.0\.0|127\.\d+\.\d+\.\d+|"
+    r"192\.168\.\d+\.\d+|\[::1\])(?=[:/'\"\x60\s]|$)", re.I
+)
+_PRIVATE_ENTRY = re.compile(
+    r"\b(?:dlopen|bundleWithPath|NSBundle|Bundle)\s*[(:\s][^\n]{0,160}"
+    r"/(?:System/Library/)?PrivateFrameworks/"
+    r"|\b(?:NSSelectorFromString|Selector|performSelector|sel_registerName)\s*[:(][^\n]{0,110}"
+    r"(?:['\"](?:_(?:set|get|application|statusBar|terminate)|"
+    r"terminateWithSuccess|setOrientation:|suspend(?:App)?['\"]))"
+    r"|\b(?:NSSelectorFromString|Selector|performSelector|sel_registerName)\s*[:(][^\n]{0,80}"
+    r"['\"]_['\"]\s*(?:\+|stringByAppendingString\s*:)"
+    r"|\b(?:value|setValue)\s*\([^\n]{0,100}forKey\s*:\s*['\"]"
+    r"(?:_?statusBarWindow|orientation|_?statusBar)['\"]"
+    r"|\b(?:CodePush\s*\.\s*sync|JSPatch\s*\.\s*startEngine)\s*\(",
+    re.I,
+)
+_BINDING_VERSION = re.compile(r"^\$\([\w_]+\)$|^\$\{[\w_]+\}$")
+_NUMERIC_VERSION = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+")
+_PAYWALL = re.compile(
+    r"\b(?:(?:monthly|annual|yearly|weekly|premium|auto-renew\w*)\s+subscription|"
+    r"(?:start|purchase|upgrade to)\s+(?:a |your )?subscription|subscribe\s+now|"
+    r"\d+(?:\.\d+)?\s*(?:/|per)\s*(?:week|month|year)|"
+    r"(?:free trial|subscription)\s*(?:for |of )?\$|free trial|subscribe for|"
+    r"(?:subscription|upgrade)\s*paywall)\b|"
+    r"(?:订阅|訂閱|会员|會員)(?:价格|方案|計劃|计划|付费|費用)|按(?:月|年)订阅|"
+    r"(?:月度|年度|立即|开通)(?:订阅|訂閱)|免费试用",
+    re.I,
+)
+_PRIVACY_TEXT = r"(?:privacy\s+(?:policy|notice)|隐私(?:政策|声明)|隱私(?:政策|聲明))"
+_TERMS_TEXT = r"(?:terms(?:\s+(?:of (?:use|service)|and conditions))?|EULA|服务条款|服務條款|使用條款|使用条款)"
+_RENEWAL = re.compile(r"\b(?:auto[\s-]?(?:renew\w*|renewal)|renews? automatically|recurring billing)\b|自动续[费订]|自動續[費訂]", re.I)
+_CANCEL = re.compile(
+    r"\b(?:cancel(?:lation)?|manage (?:your )?subscription)\b|取消(?:订阅|訂閱|续费|續費)|管理(?:订阅|訂閱)",
+    re.I,
+)
+_CHECKOUT_HOST = re.compile(
+    r"https?://(?:(?:checkout|buy)\.stripe\.com|(?:www\.)?paypal\.com/(?:checkout|pay|cgi-bin|"
+    r"webapps)|paypal\.me/|(?:openapi\.|mapi\.|render\.)?alipay\.com/)[^\s\"'<>]*",
+    re.I,
+)
+_CHECKOUT_CTA = re.compile(
+    r"\b(?:buy|subscribe|upgrade|checkout|pay|purchase)\b[^\n.]{0,70}\b"
+    r"(?:Stripe|PayPal|Alipay|on (?:our|the) (?:web(?:site)?|browser)|in (?:your |the )?browser)\b"
+    r"|\b(?:Stripe|PayPal|Alipay)\b[^\n.]{0,35}\b(?:check\s*out|web(?:site)? payment|payment link)\b"
+    r"|\b(?:cheaper|lower price)\b[^\n.]{0,40}\b(?:website|online|on the web)\b"
+    r"|(?:去|前往|访问|打开|到)(?:我们(?:的)?|官方)?(?:官网|网站|网页)[^\n。]{0,24}(?:买|購買|购买|订阅|付[款费]|便宜)"
+    r"|(?:Stripe|PayPal|支付宝|支付寶)[^\n。]{0,30}(?:网页结账|網頁結帳|支付链接)",
+    re.I,
+)
+_BETA_WORD = re.compile(r"(?<!\w)(?:beta|test|demo|alpha)(?!\w)", re.I)
+_OTHER_PLATFORM = re.compile(r"\b(?:Android|Google\s+Play|Play\s+Store)\b", re.I)
+_DEBUG_FLAGS = re.compile(
+    r"\b(?:SKIP_LOGIN|BYPASS_PAYWALL|BYPASS_AUTH|DEMO_MODE|ENABLE_DEBUG|"
+    r"DEBUG_MENU|IS_DEBUG|DEBUG|skipLogin|bypassPaywall|debugMode|debuggable)"
+    r"""\b["']?\s*[:=]\s*["']?(?:true|yes|1)\b|^\s*<key>\s*(?:SKIP_LOGIN|BYPASS_PAYWALL|"""
+    r"ENABLE_DEBUG|DEBUG_MENU|DEBUG)\s*</key>\s*<true\s*/>",
+    re.I | re.M,
+)
+_LOG_CALL = re.compile(
+    r"\b(?:print|debugPrint|NSLog|os_log|(?:console|logger)\s*\.\s*(?:log|debug|info|warn))\s*\("
+    r"[^)\n]{0,180}?\b(?:access[_.\s-]?token|refresh[_.\s-]?token|auth[_.\s-]?token|"
+    r"id[_.\s-]?token|session[_.\s-]?(?:token|cookie)|password|api[_.\s-]?key|bearer|token)\b",
+    re.I,
+)
+
+
+def _blank_text(value):
+    return re.sub(r"[^\n]", " ", value)
+
+
+def _source_text(source, release_only=True):
+    text = _SOURCE_COMMENTS.sub(
+        lambda match: _blank_text(match.group()) if match.group("comment") else match.group(),
+        source.text,
+    )
+    if source.suffix != ".swift" or not release_only:
+        return text
+    sections = []
+    kept = []
+    for line in text.splitlines(keepends=True):
+        directive = _DEBUG_DIRECTIVE.match(line)
+        if directive:
+            command, condition = directive.groups()
+            debug_only = condition.strip() in {"DEBUG", "targetEnvironment(simulator)"}
+            if command == "if":
+                sections.append(debug_only)
+            elif command in {"elseif", "else"} and sections:
+                sections[-1] = debug_only if command == "elseif" else False
+            elif command == "endif" and sections:
+                sections.pop()
+        kept.append(_blank_text(line) if any(sections) else line)
+    return "".join(kept)
+
+
+def _scan(sources, pattern, code_text):
+    if isinstance(pattern, str):
+        pattern = re.compile(pattern, re.I)
+    for source in sources:
+        text = code_text.get(source.path, source.text)
+        for hit in pattern.finditer(text):
+            yield source, source.line_at(hit.start()), hit
+
+
+def _first(sources, pattern, code_text):
+    return next(_scan(sources, pattern, code_text), None)
+
+
+def _unique(sources):
+    return list({source.path: source for source in sources}.values())
+
+
+def _named_values(document, accepted_keys):
+    seen = set()
+    pending = [document]
+    while pending:
+        entry = pending.pop()
+        if id(entry) in seen:
+            continue
+        seen.add(id(entry))
+        for key, value in entry.items():
+            if re.sub(r"[^a-z]", "", key.lower()) in accepted_keys:
+                yield key, value
+            if isinstance(value, dict):
+                pending.append(value)
+
+
+def _structured_strings(document):
+    pending = [document]
+    seen = set()
+    while pending:
+        value = pending.pop()
+        if isinstance(value, str):
+            yield value
+        elif isinstance(value, (dict, list)) and id(value) not in seen:
+            seen.add(id(value))
+            pending.extend(value.keys() if isinstance(value, dict) else value)
+            if isinstance(value, dict):
+                pending.extend(value.values())
+
+
+def _purpose_ok(value):
+    return (isinstance(value, str) and len(value.strip()) >= 12
+            and not _PURPOSE_PLACEHOLDER.search(value)
+            and not _BINDING_VERSION.fullmatch(value.strip()))
+
+
+def _covers_purpose(plist, key):
+    options = (key,) + _PERMISSION_ALTERNATIVES.get(key, ())
+    return any(_purpose_ok(plist.data.get(option)) for option in options)
+
+
+def permission_usage(project, code_text=None):
+    """List permission categories and first source location per candidate target."""
+    if code_text is None:
+        code_text = {source.path: _source_text(source) for source in project.code}
+    matches = []
+    for key, pattern in _PERMISSION_APIS:
+        found = set()
+        for source, line, _ in _scan(project.code, pattern, code_text):
+            scope = source.scope
+            if scope in found:
+                continue
+            found.add(scope)
+            matches.append((key, source, line))
+    return matches
+
+
+def find_purchase(project, code_text=None):
+    if code_text is None:
+        code_text = {source.path: _source_text(source) for source in project.code}
+    hit = _first(_unique([*project.code, *project.configs]), _PURCHASE, code_text)
+    return hit[:2] if hit else None
+
+
+def _surface_texts(project, code_text):
+    for source in project.ui:
+        if is_metadata(source):
+            yield from _store_copy(source)
+        elif source.path in code_text:
+            for hit in _SOURCE_COMMENTS.finditer(code_text[source.path]):
+                if (literal := hit.group("string")):
+                    yield source, source.line_at(hit.start()), literal.strip("\"'`")
+            for hit in re.finditer(r">\s*([^{}<>\n]{2,160}?)\s*</[A-Za-z]", code_text[source.path]):
+                yield source, source.line_at(hit.start()), hit.group(1)
+        elif source.name != "infoplist.strings":
+            for line, value in enumerate(source.lines, 1):
+                if value.strip().startswith(("//", "/*", "<!--")):
+                    continue
+                yield source, line, value
+
+
+def _store_copy(source):
+    if source.data:
+        for key, value in _named_values(source.data, STORE_COPY_FIELDS):
+            if isinstance(value, str):
+                yield source, source.line(key), value
+    elif re.sub(r"[^a-z]", "", Path(source.name).stem) in STORE_COPY_FIELDS:
+        for line, text in enumerate(source.lines, 1):
+            yield source, line, text
+
+
+def _looks_customer_facing(source, line, value, code_text):
+    if source.path not in code_text:
+        return True
+    if re.search(r"\s|[^\x00-\x7F]", value) and not re.search(r"^[\w.-]+://", value):
+        return True
+    original = source.lines[line - 1] if line <= len(source.lines) else ""
+    return bool(re.search(r"\b(?:Text|Label|Button|TextView|title|subtitle|label|message|placeholder)\b", original))
+
+
+def _has_link(text, label, policy_word):
+    # A descriptive UI link must have a destination, which can be a named URL binding.
+    destination = r"(?:https?://[^\s\"'()<>\]]+|(?:/|#)[\w/-]+|[\w.]*" + policy_word + r"[\w.]*(?:URL|URI|Link|Url|Uri))"
+    patterns = (
+        rf"{label}[^\n]{{0,30}}\]\s*\(\s*{destination}",
+        rf"(?:Link|Button|openURL|openUrl|launchUrl|href\s*=)[^\n]{{0,95}}{label}[\s\S]{{0,105}}?{destination}",
+        rf"(?:{label})[\"'\s]*[:=][\s\"']*{destination}",
+        rf"<a\b[^>]{{0,200}}\bhref\s*=\s*[\"']?{destination}[^>]{{0,150}}>[\s\S]{{0,30}}?{label}",
+        rf"\b{policy_word}\w*(?:URL|URI|Link)\b\s*[:=]\s*[\"']?{destination}",
+    )
+    return any(re.search(pattern, text, re.I) for pattern in patterns)
+
+
+def _policy_url_ok(value):
+    if not isinstance(value, str) or re.search(r"\s|[<>]", value.strip()):
+        return False
+    try:
+        parsed = urlsplit(value.strip())
+        host = (parsed.hostname or "").lower().rstrip(".")
+        port = parsed.port
+    except ValueError:
+        return False
+    if (parsed.scheme not in {"http", "https"} or not host or parsed.username or parsed.password
+            or port == 0 or "." not in host or host == "0.0.0.0"
+            or re.fullmatch(r"(?:127|192\.168|10)\.[\d.]+", host)):
+        return False
+    return not re.search(
+        r"(?:^|\.)(?:example\.(?:com|org|net)|localhost|invalid|test|local|example)$"
+        r"|(?:^|\.)(?:yourdomain|your-domain|yourwebsite|yourcompany)\.",
+        host, re.I,
+    )
+
+
+def _policy_fields(project, code_text):
+    structured = {"privacypolicyurl", "privacypolicyuri", "privacypolicylink", "privacyurl"}
+    for source in _unique([*project.metadata, *project.configs, *project.plists]):
+        for key, value in _named_values(source.data, structured):
+            yield source, source.line(key), value
+        name = re.sub(r"[^a-z]", "", Path(source.name).stem.lower())
+        if name in structured or name in {"privacy", "privacypolicy"} and is_metadata(source):
+            yield source, 1, source.text.strip()
+    literal = re.compile(
+        r"\b(?:privacyPolicy(?:URL|URI|Link)|privacyUrl)\b\s*=\s*(?:URL\s*\(\s*string\s*:\s*)?[\"']([^\"']*)",
+        re.I,
+    )
+    for source in project.code:
+        for hit in literal.finditer(code_text[source.path]):
+            yield source, source.line_at(hit.start()), hit.group(1)
+
+
+def _enabled(value):
+    return value is True or str(value).casefold() in {"true", "yes", "1"}
+
+
+def _declared_manifest_types(manifest):
+    entries = manifest.data.get("NSPrivacyAccessedAPITypes")
+    if not isinstance(entries, list):
+        return set()
+    return {
+        item.get("NSPrivacyAccessedAPIType") for item in entries
+        if isinstance(item, dict) and isinstance(item.get("NSPrivacyAccessedAPIType"), str)
+        and isinstance(item.get("NSPrivacyAccessedAPITypeReasons"), list)
+        and any(isinstance(value, str) and value.strip() for value in item["NSPrivacyAccessedAPITypeReasons"])
+    }
+
+
+def _icon_header(path):
+    try:
+        with path.open("rb") as icon:
+            header = icon.read(26)
+    except OSError:
+        return None
+    if len(header) != 26 or header[:16] != b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR":
+        return None
+    width, height = struct.unpack(">II", header[16:24])
+    return width, height, header[25] in {4, 6}
+
+
+def _icon_names(contents):
+    images = contents.data.get("images")
+    if isinstance(images, list):
+        for item in images:
+            if not isinstance(item, dict):
+                continue
+            filename = item.get("filename")
+            if isinstance(filename, str) and filename and Path(filename).name == filename:
+                yield filename, item
+
+
+def _version_values(source, key):
+    if key in source.data:
+        yield source.line(key), source.data[key]
+    setting = re.compile(r"\b" + key + r"(?:\[[^\n]+?\])?\s*=\s*['\"]?([^\s;'\"]+)")
+    for hit in setting.finditer(source.text):
+        yield source.line_at(hit.start()), hit.group(1)
+
+
+def _kids_category(project):
+    keys = {"category", "primarycategory", "applicationcategory", "lsapplicationcategorytype",
+            "kids", "kidscategory", "iskidscategory", "madeforkids"}
+    pattern = re.compile(
+        r"^(?:public\.app-category\.)?(?:kids(?: category)?|children(?:'s category)?|儿童(?:类|类目)?|兒童(?:類|類目)?)$",
+        re.I,
+    )
+    for source in _unique([*project.metadata, *project.plists, *project.configs]):
+        for key, value in _named_values(source.data, keys):
+            if ((isinstance(value, str) and pattern.fullmatch(value.strip()))
+                    or (key.lower().replace("_", "") in {"kids", "kidscategory", "iskidscategory", "madeforkids"}
+                        and _enabled(value))):
+                return source, source.line(key)
+        if source.name in {"category.txt", "primary_category.txt", "kids_category.txt"}:
+            if pattern.fullmatch(source.text.strip()) or source.name == "kids_category.txt" and _enabled(source.text.strip()):
+                return source, 1
+    return None
+
+
+def _coder_initializer_ranges(text):
+    for function in re.finditer(r"\binit\s*[?!]?\s*\(\s*(?:_\s+)?coder\s*:[^\n{}]*\)\s*\{", text):
+        depth = 1
+        for hit in re.finditer(r"[{}]", text[function.end():]):
+            depth += 1 if hit.group() == "{" else -1
+            if depth == 0:
+                yield function.end(), function.end() + hit.start()
+                break
+
+
+def run_rules(project, emit):
+    """Run each rule against the evidence already loaded by the project walker."""
+    code_text = {source.path: _source_text(source) for source in project.code}
+    app_inputs = _unique([*project.code, *project.configs])
+    customer_text = list(_surface_texts(project, code_text))
+    plists = project.plists
+
+    for category, pattern in _REASON_APIS.items():
+        checked_scopes = set()
+        for source, line, _ in _scan(project.code, pattern, code_text):
+            if source.scope in checked_scopes:
+                continue
+            checked_scopes.add(source.scope)
+            manifests = project.related(source, project.manifests)
+            if not any("NSPrivacyAccessedAPICategory" + category in _declared_manifest_types(item)
+                       for item in manifests):
+                emit(1, source, line, f"Required-reason API category: {category}.",
+                     f"命中的必填用途 API 类别为 {category}。")
+
+    for key, source, line in permission_usage(project, code_text):
+        related = project.related(source, plists)
+        if not related or any(not _covers_purpose(plist, key) for plist in related):
+            emit(2, source, line, f"Missing or unusable purpose string: {key}.",
+                 f"{key} 缺失或用途说明不可用。")
+
+    for number, trigger, required in (
+        (3, _SOCIAL_LOGIN, _APPLE_LOGIN),
+        (4, _SIGNUP, _DELETE),
+        (5, _PURCHASE, _RESTORE),
+    ):
+        sources = app_inputs if number != 4 else project.code
+        hit = _first(sources, trigger, code_text)
+        if hit and not _first(sources, required, code_text):
+            marker = hit[2].group().strip()
+            emit(number, hit[0], hit[1], f"Matched source marker: {marker}.", f"命中源码标记 {marker}。")
+
+    checked_paywalls = set()
+    for source, line, value in customer_text:
+        if source.path in checked_paywalls or not _PAYWALL.search(value):
+            continue
+        if not _looks_customer_facing(source, line, value, code_text):
+            continue
+        checked_paywalls.add(source.path)
+        # Paywall copy and visible links commonly live in the same view or localization resource.
+        text = code_text.get(source.path, source.text)
+        missing = []
+        if not _has_link(text, _PRIVACY_TEXT, "privacy"):
+            missing.append(("privacy policy link", "隐私政策链接"))
+        if not _has_link(text, _TERMS_TEXT, "(?:terms|eula)"):
+            missing.append(("terms link", "服务条款链接"))
+        if not _RENEWAL.search(text):
+            missing.append(("automatic renewal", "自动续费说明"))
+        if not _CANCEL.search(text):
+            missing.append(("cancellation", "取消方式"))
+        if missing:
+            emit(6, source, line, "Missing from paywall: " + ", ".join(pair[0] for pair in missing) + ".",
+                 "付费墙未见" + "、".join(pair[1] for pair in missing) + "。")
+
+    checked_checkout = set()
+    for source, line, value in customer_text:
+        if (source.path, line) in checked_checkout:
+            continue
+        if _CHECKOUT_HOST.search(value) or (_looks_customer_facing(source, line, value, code_text)
+                                           and _CHECKOUT_CTA.search(value)):
+            checked_checkout.add((source.path, line))
+            emit(7, source, line, "Web checkout destination or purchase prompt.",
+                 "命中网页结账地址或站外购买引导。")
+
+    checked_secrets = set()
+    secret_sources = _unique([*app_inputs, *plists])
+    secret_code = {**code_text, **{source.path: _source_text(source, release_only=False)
+                                 for source in project.code if source.suffix == ".swift"
+                                 and "#if" in source.text}}
+    for source, line, hit in _scan(secret_sources, _BAD_SECRET, secret_code):
+        possible_secret = hit.group()
+        if ((source.path, line) in checked_secrets
+                or re.search(r"(?:REPLACE[_-]?ME|PLACEHOLDER|YOUR[_-]?(?:KEY|TOKEN)|CHANGEME)",
+                             possible_secret, re.I)):
+            continue
+        checked_secrets.add((source.path, line))
+        emit(8, source, line, "Credential-like literal [redacted].", "疑似凭据字面量［已脱敏］。")
+    for source in secret_sources:
+        if not source.text and any(_BAD_SECRET.search(value) for value in _structured_strings(source.data)):
+            emit(8, source, 1, "Credential-like literal in binary settings [redacted].",
+                 "二进制配置中出现疑似凭据［已脱敏］。")
+
+    checked_endpoints = set()
+    network_sources = _unique([*project.code, *plists, *[
+        source for source in project.configs if not source.name.endswith(".lock")
+        and source.name not in {"package-lock.json", "yarn.lock", "pnpm-lock.yaml", "podfile.lock"}
+    ]])
+    for source in network_sources:
+        text = code_text.get(source.path, source.text)
+        for hit in re.finditer(_URL + "|" + _LOCAL_HOST.pattern, text, re.I | re.M):
+            address = hit.group()
+            lowered = address.lower()
+            if any(host in lowered for host in ("www.apple.com/dtds/", "www.w3.org/", "schemas.android.com/")):
+                continue
+            line = source.line_at(hit.start())
+            local = (not lowered.startswith(("http://", "https://")) or re.search(
+                r"^https?://(?:localhost|127\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|"
+                r"0\.0\.0\.0|\[::1\])(?=[:/?#]|$)", lowered,
+            ))
+            if (local or lowered.startswith("http://")) and (source.path, line) not in checked_endpoints:
+                checked_endpoints.add((source.path, line))
+                if local:
+                    emit(9, source, line, "Local development host.", "本地开发主机地址。")
+                else:
+                    emit(9, source, line, "Cleartext HTTP endpoint.", "明文 HTTP 地址。")
+
+    for plist in plists:
+        ats = plist.data.get("NSAppTransportSecurity")
+        if isinstance(ats, dict) and _enabled(ats.get("NSAllowsArbitraryLoads")):
+            reason = next((ats[key] for key in ("NSAllowsArbitraryLoadsReason", "Reason", "Justification")
+                           if key in ats), "")
+            if not _purpose_ok(reason):
+                emit(10, plist, plist.line("NSAllowsArbitraryLoads"))
+
+    checked_placeholders = set()
+    for source, line, value in customer_text:
+        marker = _PLACEHOLDER.search(value)
+        if ((source.path, line) not in checked_placeholders and marker
+                and _looks_customer_facing(source, line, value, code_text)):
+            checked_placeholders.add((source.path, line))
+            emit(11, source, line, f"Placeholder marker: {marker.group()}.", f"命中占位标记 {marker.group()}。")
+
+    for plist in project.app_plists:
+        if not isinstance(plist.data.get("ITSAppUsesNonExemptEncryption"), bool):
+            emit(12, plist, plist.line("ITSAppUsesNonExemptEncryption"))
+
+    for source, line, value in _policy_fields(project, code_text):
+        if not _policy_url_ok(value):
+            emit(13, source, line)
+
+    for source in plists:
+        for key, value in _named_values(source.data, {"cfbundledisplayname", "cfbundlename"}):
+            if isinstance(value, str) and not _BINDING_VERSION.fullmatch(value) and _BETA_WORD.search(value):
+                emit(14, source, source.line(key))
+    for source in project.metadata:
+        for _, line, value in _store_copy(source):
+            marker = _BETA_WORD.search(value)
+            if marker:
+                emit(14, source, line, f"Prerelease wording: {marker.group()}.", f"命中发布前用语 {marker.group()}。")
+    checked_platforms = set()
+    for source, line, value in customer_text:
+        if ((source.path, line) not in checked_platforms and _OTHER_PLATFORM.search(value)
+                and _looks_customer_facing(source, line, value, code_text)):
+            checked_platforms.add((source.path, line))
+            emit(15, source, line)
+
+    for plist in project.app_plists:
+        if plist.name == "app.json":
+            continue
+        if not project.related(plist, (*project.icons, *project.composer_icons)):
+            emit(16, plist, 1, "No iOS app icon asset catalog entry was found.",
+                 "未找到 iOS 应用图标资产配置。")
+    for contents in project.icons:
+        dimensions_ok = False
+        for filename, item in _icon_names(contents):
+            if item.get("platform") not in ("ios", None):
+                continue
+            asset = contents.absolute.parent / filename
+            # A symlink can point outside the app and must not be opened.
+            if asset.is_symlink() or not asset.is_file():
+                continue
+            header = _icon_header(asset) if asset.suffix.casefold() == ".png" else None
+            applicable = item.get("idiom") in ("universal", "ios-marketing", None)
+            declared = item.get("size") == "1024x1024"
+            if header:
+                width, height, has_alpha = header
+                if applicable and width == height == 1024 and (declared or not item.get("size")):
+                    dimensions_ok = True
+                if has_alpha:
+                    emit(16, contents, contents.line(filename),
+                         "Configured PNG has an alpha channel.", "配置中的 PNG 带 Alpha 通道。")
+            elif declared and applicable and asset.suffix.casefold() != ".png":
+                dimensions_ok = True
+        if not dimensions_ok:
+            emit(16, contents, contents.line('"images"'),
+                 "No usable 1024 × 1024 iOS icon entry.", "缺少可用的 1024 × 1024 iOS 图标配置。")
+
+    for plist in project.app_plists:
+        if not (plist.data.get("UILaunchStoryboardName") or
+                isinstance(plist.data.get("UILaunchScreen"), dict) or plist.data.get("UILaunchScreen") is True):
+            emit(17, plist)
+
+    for source in _unique([*plists, *project.configs]):
+        for key in ("CFBundleShortVersionString", "MARKETING_VERSION", "MinimumOSVersion", "IPHONEOS_DEPLOYMENT_TARGET"):
+            for line, version in _version_values(source, key):
+                value = str(version).strip()
+                if _BINDING_VERSION.fullmatch(value):
+                    continue
+                if key in {"CFBundleShortVersionString", "MARKETING_VERSION"}:
+                    if not _NUMERIC_VERSION.fullmatch(value):
+                        emit(18, source, line, "Release version is not three numeric components.",
+                             "发布版本号不符合三段数字格式。")
+                elif re.fullmatch(r"[0-9]+(?:\.[0-9]+){0,2}", value) and float(value.split(".")[0]) < 13:
+                    emit(18, source, line, "Deployment target is below 13.0.", "最低部署版本低于 13.0。")
+
+    tracker = _first(app_inputs, _TRACKER, code_text)
+    if tracker:
+        source, line, _ = tracker
+        missing = []
+        related = project.related(source, plists)
+        if not related or any(not _covers_purpose(plist, "NSUserTrackingUsageDescription") for plist in related):
+            missing.append(("ATT purpose string", "ATT 用途说明"))
+        if not _first(project.code, _ATT_REQUEST, code_text):
+            missing.append(("tracking authorization call", "追踪授权调用"))
+        if missing:
+            emit(19, source, line, "Missing: " + ", ".join(pair[0] for pair in missing) + ".",
+                 "缺少" + "、".join(pair[1] for pair in missing) + "。")
+
+    release_inputs = [source for source in _unique([*app_inputs, *plists])
+                      if not re.search(r"(?:^|[._-])debug(?:[._-]|$)", source.name)]
+    release_text = dict(code_text)
+    for source in release_inputs:
+        if source.name == "project.pbxproj":
+            release_text[source.path] = BUILD_CONFIGURATION.sub(
+                lambda match: _blank_text(match.group()) if DEBUG_NAME.search(match[2]) else match.group(),
+                source.text,
+            )
+    for source, line, _ in _scan(release_inputs, _DEBUG_FLAGS, release_text):
+        emit(20, source, line, "Enabled debug or bypass flag.", "调试或绕过开关已启用。")
+    for source, line, _ in _scan(project.code, _LOG_CALL, code_text):
+        emit(20, source, line, "Sensitive value passed to a log call.", "日志调用可能输出敏感数据。")
+
+    for source, line, _ in _scan(project.code, _PRIVATE_ENTRY, code_text):
+        emit(21, source, line)
+
+    for plist in project.app_plists:
+        devices = plist.data.get("UIDeviceFamily", [])
+        devices = devices if isinstance(devices, (list, tuple)) else re.findall(r"\d+", str(devices))
+        if not devices:
+            for config in project.related(plist, project.configs):
+                for hit in re.finditer(r'\bTARGETED_DEVICE_FAMILY\s*=\s*"?([\d, ]+)"?', config.text):
+                    devices += re.findall(r"\d+", hit.group(1))
+        if "2" not in {str(device) for device in devices} or not _enabled(plist.data.get("UIRequiresFullScreen")):
+            continue
+        orientations = plist.data.get("UISupportedInterfaceOrientations~ipad", [])
+        if not isinstance(orientations, (list, tuple)) or len({
+            item for item in orientations if isinstance(item, str) and item
+            in {"UIInterfaceOrientationPortrait", "UIInterfaceOrientationPortraitUpsideDown",
+                "UIInterfaceOrientationLandscapeLeft", "UIInterfaceOrientationLandscapeRight"}
+        }) < 2:
+            emit(22, plist, plist.line("UIRequiresFullScreen"))
+
+    health = _first(app_inputs, _HEALTH, code_text)
+    if health:
+        source, line, _ = health
+        missing = []
+        related = project.related(source, plists)
+        if not related or any(not _covers_purpose(plist, "NSHealthShareUsageDescription") for plist in related):
+            missing.append(("HealthKit purpose string", "HealthKit 用途说明"))
+        if not any(re.search(
+            r"\b(?:not (?:a substitute|intended|for medical use|medical advice)|medical disclaimer|"
+            r"consult (?:a|your) (?:doctor|physician|healthcare (?:provider|professional)))\b"
+            r"|(?:不构成(?:任何)?医疗建议|不能代替(?:专业)?医疗|非医疗建议|仅供参考|请咨询医生)",
+            text, re.I,
+        ) for _, _, text in customer_text):
+            missing.append(("health disclaimer", "健康提示"))
+        if missing:
+            emit(23, source, line, "Check: " + ", ".join(pair[0] for pair in missing) + ".",
+                 "请核对" + "、".join(pair[1] for pair in missing) + "。")
+
+    kids = _kids_category(project)
+    if kids:
+        if tracker:
+            emit(24, tracker[0], tracker[1], "Ads or tracking SDK in a Kids Category project.",
+                 "儿童类项目中存在广告或追踪 SDK。")
+        if not _first(project.code, r"\b(?:parentalGate|parentGate|verifyParent|showParentalGate|ParentalGateView)\b", code_text):
+            if not any(re.search(r"\bparent(?:al)? gate\b|家长验证|家長驗證|家长门", text, re.I)
+                       for _, _, text in customer_text):
+                emit(24, kids[0], kids[1], "No parental gate marker.", "未发现家长验证入口标记。")
+
+    ai = _first(app_inputs, _AI_PROVIDER, code_text)
+    if ai:
+        disclosure = re.compile(
+            r"\b(?:third[\s-]party\s+(?:AI|artificial intelligence)|OpenAI|Anthropic|Gemini|DashScope)\b"
+            r"|第三方\s*(?:AI|人工智能|模型)|通义千问|通義千問", re.I,
+        )
+        data_flow = re.compile(
+            r"\b(?:share\w*|transmi[ts]\w*|send\w*|sent|process\w*|transfer\w*)\b"
+            r"[^.!?。！？]{0,120}\b(?:data|prompt\w*|input\w*|content|message\w*|request\w*)\b"
+            r"|\b(?:data|prompt\w*|input\w*|content|message\w*|request\w*)\b"
+            r"[^.!?。！？]{0,120}\b(?:share\w*|transmi[ts]\w*|send\w*|sent|process\w*|transfer\w*)\b"
+            r"|(?:发送|傳送|传输|傳輸|共享|分享|处理|處理)[^。！？]{0,30}(?:数据|資料|输入|輸入|内容|內容|提示词)",
+            re.I,
+        )
+        privacy_sources = [source for source in project.files
+                           if "privacy" in Path(source.name).stem.lower() and source.suffix in {".md", ".txt", ".html"}]
+        policy_visible = any(disclosure.search(source.text) and data_flow.search(source.text)
+                             for source in privacy_sources)
+        if not policy_visible:
+            policy_visible = any(_contains_privacy_disclosure(text, disclosure, data_flow) for _, _, text in customer_text)
+        if not policy_visible:
+            emit(25, ai[0], ai[1], "Third-party AI data processing disclosure not found.",
+                 "未找到第三方 AI 数据处理披露。")
+    generation = _first(
+        project.code,
+        r"\b(?:userGeneratedContent|generate(?:Content|Image|Text)|chat\.completions|"
+        r"responses\.create|generateAIContent|publishPost|uploadPost|createPublicPost|communityFeed)\b"
+        r"|/(?:v1/(?:chat/completions|responses|messages|images/generations)|models/[^/'\"]+:generateContent)",
+        code_text,
+    )
+    if generation and (ai or re.search(
+            r"userGeneratedContent|publishPost|uploadPost|createPublicPost|communityFeed", generation[2].group(), re.I)):
+        report = _first(project.code, r"\b(?:report(?:Content|Post|User|Message|Abuse)|flagContent)\b", code_text)
+        block = _first(project.code, r"\b(?:block(?:User|Account|Author)|blockedUsers)\b", code_text)
+        if not report or not block:
+            emit(25, generation[0], generation[1], "Reporting or user blocking marker missing.",
+                 "未同时找到内容举报与用户拉黑标记。")
+
+    for source in project.code:
+        if source.suffix != ".swift":
+            continue
+        text = code_text[source.path]
+        coder_ranges = list(_coder_initializer_ranges(text))
+        lines = [
+            source.line_at(hit.start())
+            for hit in re.finditer(r"\btry\s*!|\bfatalError\s*\(", text)
+            if not any(start <= hit.start() <= end for start, end in coder_ranges)
+        ]
+        dense_pair = any(second - first <= 10 for first, second in zip(lines, lines[1:]))
+        if len(lines) >= 3 or dense_pair:
+            emit(26, source, lines[0], "Several forced operations or fatal errors in Swift.",
+                 "Swift 中集中出现强制执行操作或致命错误调用。")
+
+
+def _contains_privacy_disclosure(text, disclosure, data_flow):
+    return bool(re.search(_PRIVACY_TEXT, text, re.I) and disclosure.search(text) and data_flow.search(text))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

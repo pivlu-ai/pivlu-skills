@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.pivlu/app-database",
+  "title": "Pivlu App Database",
+  "description": "Free, read-only App Store research: 138,000+ apps and revenue estimates for 5,500+.",
+  "version": "1.2.0",
+  "websiteUrl": "https://pivlu.com/en/start/",
+  "repository": {
+    "url": "https://github.com/pivlu-ai/pivlu-skills",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://pivlu.com/static/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://pivlu.com/mcp"
+    }
+  ]
+}

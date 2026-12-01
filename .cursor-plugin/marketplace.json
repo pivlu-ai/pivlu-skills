@@ -1,0 +1,13 @@
+{
+  "name": "pivlu-skills",
+  "owner": {
+    "name": "Pivlu"
+  },
+  "plugins": [
+    {
+      "name": "pivlu",
+      "source": "./",
+      "description": "Pivlu Agent Skill and the read-only App Database MCP connector."
+    }
+  ]
+}

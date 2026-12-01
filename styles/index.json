@@ -1,0 +1,4337 @@
+[
+  {
+    "slug": "acid-receipt",
+    "name_zh": "酸绿回执",
+    "name_en": "Acid Receipt",
+    "category": "bold",
+    "mode": "dark",
+    "palette": {
+      "background": "#151A0A",
+      "surface": "#222A0D",
+      "text": "#EBF6D7",
+      "muted": "#BDC6A5",
+      "accent": "#DAFE52",
+      "secondary": "#839D42",
+      "border": "#59663C",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "acid-thread-roundtable",
+    "name_zh": "酸橙讨论席",
+    "name_en": "Acid Thread Roundtable",
+    "category": "bold",
+    "mode": "dark",
+    "palette": {
+      "background": "#25291B",
+      "surface": "#383D23",
+      "text": "#F6F6DE",
+      "muted": "#CBD2A7",
+      "accent": "#E7FA64",
+      "secondary": "#649179",
+      "border": "#60644A",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "alabaster-toolbox",
+    "name_zh": "雪石工具匣",
+    "name_en": "Alabaster Toolbox",
+    "category": "featured",
+    "mode": "light",
+    "palette": {
+      "background": "#EBE8F2",
+      "surface": "#F7F4FD",
+      "text": "#292137",
+      "muted": "#5B5566",
+      "accent": "#554088",
+      "secondary": "#D5C9EA",
+      "border": "#CDC7DC",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "almond-field-bench",
+    "name_zh": "杏贝田试台",
+    "name_en": "Almond Field Bench",
+    "category": "featured",
+    "mode": "light",
+    "palette": {
+      "background": "#F4EAD8",
+      "surface": "#FFFAF0",
+      "text": "#332B1E",
+      "muted": "#5F573C",
+      "accent": "#4C581E",
+      "secondary": "#B6C48E",
+      "border": "#D4CFC4",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "amber-catalogue",
+    "name_zh": "琥珀展录",
+    "name_en": "Amber Catalogue",
+    "category": "editorial",
+    "mode": "dark",
+    "palette": {
+      "background": "#2C2117",
+      "surface": "#3A2A1B",
+      "text": "#FCE8CB",
+      "muted": "#D6BDA2",
+      "accent": "#F2BD68",
+      "secondary": "#A57C51",
+      "border": "#624A30",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "amber-spares-meter",
+    "name_zh": "琥珀备件表",
+    "name_en": "Amber Spares Meter",
+    "category": "retro",
+    "mode": "dark",
+    "palette": {
+      "background": "#231D14",
+      "surface": "#372D20",
+      "text": "#FAF0DA",
+      "muted": "#D1BFA0",
+      "accent": "#F9CE7B",
+      "secondary": "#9B774B",
+      "border": "#605647",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "amethyst-batch",
+    "name_zh": "紫晶队列",
+    "name_en": "Amethyst Batch",
+    "category": "dark-dashboard",
+    "mode": "dark",
+    "palette": {
+      "background": "#211A39",
+      "surface": "#30264B",
+      "text": "#F4EEFF",
+      "muted": "#C2B4DF",
+      "accent": "#D7B5FF",
+      "secondary": "#7C619C",
+      "border": "#595071",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "anise-trust-register",
+    "name_zh": "茴灰信托簿",
+    "name_en": "Anise Trust Register",
+    "category": "featured",
+    "mode": "dark",
+    "palette": {
+      "background": "#25271B",
+      "surface": "#313425",
+      "text": "#F8F5E7",
+      "muted": "#CED0BB",
+      "accent": "#DBE896",
+      "secondary": "#7F8957",
+      "border": "#5B5D4E",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "aperture-shift",
+    "name_zh": "孔径轮班",
+    "name_en": "Aperture Shift",
+    "category": "dark-dashboard",
+    "mode": "dark",
+    "palette": {
+      "background": "#1A202C",
+      "surface": "#273245",
+      "text": "#F1F1F7",
+      "muted": "#B7C3D9",
+      "accent": "#AFBEEB",
+      "secondary": "#68749F",
+      "border": "#515A6A",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "apricot-metronome",
+    "name_zh": "杏橙节拍",
+    "name_en": "Apricot Metronome",
+    "category": "playful",
+    "mode": "light",
+    "palette": {
+      "background": "#FBEFE3",
+      "surface": "#FFF8EC",
+      "text": "#432C31",
+      "muted": "#714E56",
+      "accent": "#A5385A",
+      "secondary": "#EFB9CD",
+      "border": "#E7C8C5",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "arctic-tileboard",
+    "name_zh": "极地蓝排板",
+    "name_en": "Arctic Tileboard",
+    "category": "bold",
+    "mode": "dark",
+    "palette": {
+      "background": "#152335",
+      "surface": "#24364D",
+      "text": "#EAF3FF",
+      "muted": "#B5C7DF",
+      "accent": "#9FC9FF",
+      "secondary": "#5A7FAB",
+      "border": "#4E5E72",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "ash-bicycle-bay",
+    "name_zh": "煤灰停轮",
+    "name_en": "Ash Bicycle Bay",
+    "category": "minimal",
+    "mode": "dark",
+    "palette": {
+      "background": "#18272B",
+      "surface": "#26373D",
+      "text": "#E9F6F7",
+      "muted": "#B0C9CC",
+      "accent": "#9BE0DA",
+      "secondary": "#667D95",
+      "border": "#4F5F64",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "aurora-layerbox",
+    "name_zh": "极光分层匣",
+    "name_en": "Aurora Layerbox",
+    "category": "featured",
+    "mode": "dark",
+    "palette": {
+      "background": "#191B34",
+      "surface": "#272846",
+      "text": "#F0EEFC",
+      "muted": "#C1BDD8",
+      "accent": "#A5EDDD",
+      "secondary": "#8178B7",
+      "border": "#464867",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "bakelite-workbench",
+    "name_zh": "电木工台",
+    "name_en": "Bakelite Workbench",
+    "category": "retro",
+    "mode": "dark",
+    "palette": {
+      "background": "#2C1C19",
+      "surface": "#3C2722",
+      "text": "#FBE8D4",
+      "muted": "#D8BFA8",
+      "accent": "#F4A65A",
+      "secondary": "#9B7256",
+      "border": "#614439",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "basting-appointments",
+    "name_zh": "疏缝排约",
+    "name_en": "Basting Appointments",
+    "category": "minimal",
+    "mode": "light",
+    "palette": {
+      "background": "#FAF0E3",
+      "surface": "#FFFAF4",
+      "text": "#322B25",
+      "muted": "#615446",
+      "accent": "#764B32",
+      "secondary": "#E0BA9A",
+      "border": "#D4CFC9",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "berth-balance",
+    "name_zh": "泊位衡板",
+    "name_en": "Berth Balance",
+    "category": "dark-dashboard",
+    "mode": "light",
+    "palette": {
+      "background": "#EAF3F7",
+      "surface": "#F7FDFF",
+      "text": "#253741",
+      "muted": "#4D6170",
+      "accent": "#165E79",
+      "secondary": "#A9CFDA",
+      "border": "#CBD3D7",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "blackberry-sketch",
+    "name_zh": "黑莓涂画",
+    "name_en": "Blackberry Sketch",
+    "category": "playful",
+    "mode": "dark",
+    "palette": {
+      "background": "#2B1B3E",
+      "surface": "#3C2951",
+      "text": "#F9EDFF",
+      "muted": "#D1BEDF",
+      "accent": "#F0BDFF",
+      "secondary": "#9369A6",
+      "border": "#645276",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "blueberry-lantern",
+    "name_zh": "蓝莓灯笼",
+    "name_en": "Blueberry Lantern",
+    "category": "playful",
+    "mode": "dark",
+    "palette": {
+      "background": "#211A3A",
+      "surface": "#322751",
+      "text": "#FBF2FF",
+      "muted": "#D1BEE7",
+      "accent": "#FFB8D5",
+      "secondary": "#8B74C0",
+      "border": "#554677",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "blueprint-colloquy",
+    "name_zh": "靛墨讲堂",
+    "name_en": "Blueprint Colloquy",
+    "category": "editorial",
+    "mode": "light",
+    "palette": {
+      "background": "#EFF1F8",
+      "surface": "#F9FAFF",
+      "text": "#202841",
+      "muted": "#4D5974",
+      "accent": "#304F96",
+      "secondary": "#C4CDEB",
+      "border": "#CBCED7",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "boardwalk-broadsheet",
+    "name_zh": "栈道大报",
+    "name_en": "Boardwalk Broadsheet",
+    "category": "editorial",
+    "mode": "light",
+    "palette": {
+      "background": "#F0E9F5",
+      "surface": "#FEF9FF",
+      "text": "#322838",
+      "muted": "#604C64",
+      "accent": "#70447D",
+      "secondary": "#C8AED7",
+      "border": "#D3CDD5",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "bounce-strokes",
+    "name_zh": "弹跳划水格",
+    "name_en": "Bounce Strokes",
+    "category": "playful",
+    "mode": "light",
+    "palette": {
+      "background": "#FFF1DE",
+      "surface": "#FFFCFA",
+      "text": "#37302B",
+      "muted": "#655646",
+      "accent": "#87421F",
+      "secondary": "#F5AA72",
+      "border": "#D5D1CF",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "brackish-edge-cluster",
+    "name_zh": "潮咸算点",
+    "name_en": "Brackish Edge Cluster",
+    "category": "featured",
+    "mode": "dark",
+    "palette": {
+      "background": "#162629",
+      "surface": "#24383D",
+      "text": "#E9F4EF",
+      "muted": "#B7CECB",
+      "accent": "#B7E9B6",
+      "secondary": "#688C9E",
+      "border": "#4D5F62",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "brass-embosser-plate",
+    "name_zh": "赤铜压印牌",
+    "name_en": "Brass Embosser Plate",
+    "category": "retro",
+    "mode": "dark",
+    "palette": {
+      "background": "#25271E",
+      "surface": "#37382B",
+      "text": "#F7F1D9",
+      "muted": "#CCC4A2",
+      "accent": "#FADC85",
+      "secondary": "#7A775A",
+      "border": "#5F5F50",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "brass-frequency",
+    "name_zh": "黄铜频标",
+    "name_en": "Brass Frequency",
+    "category": "dark-dashboard",
+    "mode": "dark",
+    "palette": {
+      "background": "#272115",
+      "surface": "#362D1B",
+      "text": "#FDF1D8",
+      "muted": "#D2C2A7",
+      "accent": "#FFCE71",
+      "secondary": "#9A835C",
+      "border": "#59492F",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "brass-rubric",
+    "name_zh": "黄铜栏规",
+    "name_en": "Brass Rubric",
+    "category": "editorial",
+    "mode": "light",
+    "palette": {
+      "background": "#F5EDE6",
+      "surface": "#FFFBF7",
+      "text": "#392E2B",
+      "muted": "#63544B",
+      "accent": "#8B4930",
+      "secondary": "#E3AD91",
+      "border": "#D5D0CC",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "bronze-contactsheet",
+    "name_zh": "铜褐接触印样",
+    "name_en": "Bronze Contact Sheet",
+    "category": "retro",
+    "mode": "dark",
+    "palette": {
+      "background": "#2B2118",
+      "surface": "#3A2C21",
+      "text": "#F7ECDC",
+      "muted": "#CCBBA8",
+      "accent": "#F1C19B",
+      "secondary": "#996D50",
+      "border": "#625448",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "brown-signal-drum",
+    "name_zh": "棕壳信号鼓",
+    "name_en": "Brown Signal Drum",
+    "category": "retro",
+    "mode": "dark",
+    "palette": {
+      "background": "#291A14",
+      "surface": "#402A20",
+      "text": "#FBEDE0",
+      "muted": "#D5C0A9",
+      "accent": "#F4BA99",
+      "secondary": "#A5755D",
+      "border": "#68483A",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "butter-creek-play",
+    "name_zh": "奶油溪玩场",
+    "name_en": "Butter Creek Play",
+    "category": "playful",
+    "mode": "light",
+    "palette": {
+      "background": "#F8EDCF",
+      "surface": "#FFF8E8",
+      "text": "#3A3326",
+      "muted": "#695E41",
+      "accent": "#725116",
+      "secondary": "#A8C6A2",
+      "border": "#D6CFBF",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "button-box",
+    "name_zh": "小纽扣方阵",
+    "name_en": "Button Box",
+    "category": "playful",
+    "mode": "light",
+    "palette": {
+      "background": "#EBF2FC",
+      "surface": "#FBFCFF",
+      "text": "#273249",
+      "muted": "#505C72",
+      "accent": "#354E89",
+      "secondary": "#B6CAF6",
+      "border": "#CED2D9",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "cafe-song-selector",
+    "name_zh": "餐馆选曲机",
+    "name_en": "Cafe Song Selector",
+    "category": "retro",
+    "mode": "light",
+    "palette": {
+      "background": "#F9EFE5",
+      "surface": "#FFFAF6",
+      "text": "#392C36",
+      "muted": "#68545F",
+      "accent": "#793C50",
+      "secondary": "#DE9DAD",
+      "border": "#D5CFCE",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "calm-louver",
+    "name_zh": "薄帘专注",
+    "name_en": "Calm Louver",
+    "category": "minimal",
+    "mode": "light",
+    "palette": {
+      "background": "#F5EEE8",
+      "surface": "#FFF9F4",
+      "text": "#36291F",
+      "muted": "#665346",
+      "accent": "#864920",
+      "secondary": "#EACCBA",
+      "border": "#D5CDC7",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "canal-folio",
+    "name_zh": "运河图页",
+    "name_en": "Canal Folio",
+    "category": "editorial",
+    "mode": "light",
+    "palette": {
+      "background": "#E9F3EF",
+      "surface": "#F9FEF9",
+      "text": "#283A3B",
+      "muted": "#4D5E61",
+      "accent": "#1D6661",
+      "secondary": "#A2C9BF",
+      "border": "#CDD5D1",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "cantaloupe-sew-circle",
+    "name_zh": "甜橙缝纫社",
+    "name_en": "Cantaloupe Sew Circle",
+    "category": "playful",
+    "mode": "light",
+    "palette": {
+      "background": "#FFE8D3",
+      "surface": "#FFF8E9",
+      "text": "#422E21",
+      "muted": "#6B594A",
+      "accent": "#8F4617",
+      "secondary": "#B4BCE6",
+      "border": "#D7CEBF",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "caption-lantern",
+    "name_zh": "照字提灯",
+    "name_en": "Caption Lantern",
+    "category": "featured",
+    "mode": "dark",
+    "palette": {
+      "background": "#211918",
+      "surface": "#322622",
+      "text": "#FFF4E5",
+      "muted": "#CFB9A5",
+      "accent": "#F8AE78",
+      "secondary": "#925438",
+      "border": "#5D514B",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "carbon-cashbook",
+    "name_zh": "炭纸现金簿",
+    "name_en": "Carbon Cashbook",
+    "category": "retro",
+    "mode": "dark",
+    "palette": {
+      "background": "#202322",
+      "surface": "#2D3330",
+      "text": "#EAF1E8",
+      "muted": "#B4C3B9",
+      "accent": "#B4E0BE",
+      "secondary": "#5D8B73",
+      "border": "#555B57",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "carbon-footlights",
+    "name_zh": "炭幕脚灯",
+    "name_en": "Carbon Footlights",
+    "category": "featured",
+    "mode": "dark",
+    "palette": {
+      "background": "#191622",
+      "surface": "#282333",
+      "text": "#F5EFFC",
+      "muted": "#C6B7D6",
+      "accent": "#E0B4FC",
+      "secondary": "#825FA0",
+      "border": "#534E5D",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "card-punch-archive",
+    "name_zh": "打孔时卡簿",
+    "name_en": "Card Punch Archive",
+    "category": "retro",
+    "mode": "dark",
+    "palette": {
+      "background": "#2B2321",
+      "surface": "#41332E",
+      "text": "#F7ECE2",
+      "muted": "#D2BDB1",
+      "accent": "#F9BFB1",
+      "secondary": "#9E6F63",
+      "border": "#675A54",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "cardboard-manifest",
+    "name_zh": "纸箱运单",
+    "name_en": "Cardboard Manifest",
+    "category": "retro",
+    "mode": "light",
+    "palette": {
+      "background": "#EBDCBE",
+      "surface": "#F7ECD5",
+      "text": "#392B24",
+      "muted": "#655043",
+      "accent": "#864326",
+      "secondary": "#DBB689",
+      "border": "#C9A982",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "cardinal-flash-wall",
+    "name_zh": "主红闪稿墙",
+    "name_en": "Cardinal Flash Wall",
+    "category": "bold",
+    "mode": "dark",
+    "palette": {
+      "background": "#31161D",
+      "surface": "#4A232B",
+      "text": "#FFEDE4",
+      "muted": "#E0BAC1",
+      "accent": "#FFB2A2",
+      "secondary": "#A93E45",
+      "border": "#704D52",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "cedar-airwaves",
+    "name_zh": "雪松声刊",
+    "name_en": "Cedar Airwaves",
+    "category": "editorial",
+    "mode": "light",
+    "palette": {
+      "background": "#F8ECE1",
+      "surface": "#FFF7EE",
+      "text": "#332621",
+      "muted": "#655149",
+      "accent": "#873F30",
+      "secondary": "#E4B6A2",
+      "border": "#D4CBC3",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "celadon-survey",
+    "name_zh": "青瓷巡线",
+    "name_en": "Celadon Survey",
+    "category": "featured",
+    "mode": "light",
+    "palette": {
+      "background": "#E9F5EF",
+      "surface": "#F5FCF8",
+      "text": "#20362C",
+      "muted": "#4B6255",
+      "accent": "#28634B",
+      "secondary": "#B3D8C4",
+      "border": "#C8D2CD",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "cerulean-packet",
+    "name_zh": "湛蓝探针",
+    "name_en": "Cerulean Packet",
+    "category": "dark-dashboard",
+    "mode": "dark",
+    "palette": {
+      "background": "#102135",
+      "surface": "#1A2D46",
+      "text": "#E4F2FC",
+      "muted": "#A7C1D7",
+      "accent": "#79D1FF",
+      "secondary": "#407EAB",
+      "border": "#44566C",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "chalk-margins",
+    "name_zh": "白垩留边",
+    "name_en": "Chalk Margins",
+    "category": "minimal",
+    "mode": "light",
+    "palette": {
+      "background": "#F7F7F2",
+      "surface": "#FFFFFC",
+      "text": "#171E19",
+      "muted": "#515C55",
+      "accent": "#265443",
+      "secondary": "#DBE7D6",
+      "border": "#D7DCD2",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "chalk-orchard",
+    "name_zh": "灰根果签",
+    "name_en": "Chalk Orchard",
+    "category": "minimal",
+    "mode": "light",
+    "palette": {
+      "background": "#EEF1E7",
+      "surface": "#FBFCF5",
+      "text": "#253024",
+      "muted": "#4E5C48",
+      "accent": "#365537",
+      "secondary": "#B9C6A2",
+      "border": "#CED1C9",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "cicada-water-column",
+    "name_zh": "蝉青水柱",
+    "name_en": "Cicada Water Column",
+    "category": "dark-dashboard",
+    "mode": "light",
+    "palette": {
+      "background": "#E5EFE1",
+      "surface": "#F9FCF3",
+      "text": "#24362B",
+      "muted": "#4E6755",
+      "accent": "#276040",
+      "secondary": "#A4C4AD",
+      "border": "#CCD2C9",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "cinder-flux",
+    "name_zh": "余烬通量",
+    "name_en": "Cinder Flux",
+    "category": "dark-dashboard",
+    "mode": "dark",
+    "palette": {
+      "background": "#201616",
+      "surface": "#2F201F",
+      "text": "#FEF0E6",
+      "muted": "#D4B7AB",
+      "accent": "#FF865E",
+      "secondary": "#986257",
+      "border": "#5B3B37",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "cinnabar-floor-bid",
+    "name_zh": "朱红拍卖板",
+    "name_en": "Cinnabar Floor Bid",
+    "category": "bold",
+    "mode": "dark",
+    "palette": {
+      "background": "#2F1D18",
+      "surface": "#492A20",
+      "text": "#FFECE0",
+      "muted": "#E3BDAA",
+      "accent": "#FFB26F",
+      "secondary": "#B74A28",
+      "border": "#6F5348",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "circulation-grid",
+    "name_zh": "风廊监测",
+    "name_en": "Circulation Grid",
+    "category": "dark-dashboard",
+    "mode": "light",
+    "palette": {
+      "background": "#E8F0F2",
+      "surface": "#F7FBFC",
+      "text": "#172F36",
+      "muted": "#425C66",
+      "accent": "#1C586D",
+      "secondary": "#A8CDD4",
+      "border": "#C8D0D2",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "cirrus-receiver",
+    "name_zh": "卷云接收站",
+    "name_en": "Cirrus Receiver",
+    "category": "dark-dashboard",
+    "mode": "dark",
+    "palette": {
+      "background": "#151C34",
+      "surface": "#222C49",
+      "text": "#ECF1FF",
+      "muted": "#B7C5E2",
+      "accent": "#98B8FF",
+      "secondary": "#6483B8",
+      "border": "#3D5076",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "citrine-field-kit",
+    "name_zh": "柠晶野外箱",
+    "name_en": "Citrine Field Kit",
+    "category": "featured",
+    "mode": "light",
+    "palette": {
+      "background": "#F5EBD6",
+      "surface": "#FFF8ED",
+      "text": "#372C22",
+      "muted": "#655548",
+      "accent": "#795017",
+      "secondary": "#E5C786",
+      "border": "#D8C6A5",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "citron-corridor",
+    "name_zh": "柠黄通道",
+    "name_en": "Citron Corridor",
+    "category": "bold",
+    "mode": "light",
+    "palette": {
+      "background": "#EEFB76",
+      "surface": "#FAFFD0",
+      "text": "#242616",
+      "muted": "#414823",
+      "accent": "#41339F",
+      "secondary": "#AEB3FF",
+      "border": "#8B963D",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "citrus-bingo",
+    "name_zh": "柑灯电影格",
+    "name_en": "Citrus Bingo",
+    "category": "playful",
+    "mode": "dark",
+    "palette": {
+      "background": "#27231B",
+      "surface": "#3A3223",
+      "text": "#FCF3E2",
+      "muted": "#D4C2A0",
+      "accent": "#F5CF79",
+      "secondary": "#8A7350",
+      "border": "#635B4B",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "clay-donation-slip",
+    "name_zh": "暗陶捐赠单",
+    "name_en": "Clay Donation Slip",
+    "category": "minimal",
+    "mode": "dark",
+    "palette": {
+      "background": "#292121",
+      "surface": "#382C2B",
+      "text": "#F7EDE6",
+      "muted": "#CFB9AE",
+      "accent": "#F2AE9B",
+      "secondary": "#946B65",
+      "border": "#605552",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "clay-lens-cabinet",
+    "name_zh": "陶砂镜选",
+    "name_en": "Clay Lens Cabinet",
+    "category": "featured",
+    "mode": "light",
+    "palette": {
+      "background": "#F1E0D7",
+      "surface": "#FFF5ED",
+      "text": "#392521",
+      "muted": "#674F47",
+      "accent": "#873F29",
+      "secondary": "#CEA89A",
+      "border": "#D5C9C2",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "coal-score-critical",
+    "name_zh": "煤墨谱评",
+    "name_en": "Coal Score Critical",
+    "category": "editorial",
+    "mode": "dark",
+    "palette": {
+      "background": "#20242D",
+      "surface": "#2D333C",
+      "text": "#F0F1E8",
+      "muted": "#BDC4BA",
+      "accent": "#F2D595",
+      "secondary": "#6E7E78",
+      "border": "#565B60",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "cobalt-broadsheet",
+    "name_zh": "钴蓝宽报",
+    "name_en": "Cobalt Broadsheet",
+    "category": "editorial",
+    "mode": "light",
+    "palette": {
+      "background": "#E7EEFF",
+      "surface": "#F5F8FF",
+      "text": "#182646",
+      "muted": "#44587A",
+      "accent": "#2347AA",
+      "secondary": "#A8BFF8",
+      "border": "#B5C8F1",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "cobalt-renderbay",
+    "name_zh": "钴色渲染舱",
+    "name_en": "Cobalt Renderbay",
+    "category": "featured",
+    "mode": "dark",
+    "palette": {
+      "background": "#172339",
+      "surface": "#23364F",
+      "text": "#ECF3FF",
+      "muted": "#B1C2D9",
+      "accent": "#9EC8FF",
+      "secondary": "#547FA7",
+      "border": "#4D5E74",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "coffee-typescript",
+    "name_zh": "咖啡打字稿",
+    "name_en": "Coffee Typescript",
+    "category": "editorial",
+    "mode": "dark",
+    "palette": {
+      "background": "#2B1C16",
+      "surface": "#3C2B23",
+      "text": "#F9EDE0",
+      "muted": "#D0BAA9",
+      "accent": "#F3B786",
+      "secondary": "#966144",
+      "border": "#64544B",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "console-cartridge-index",
+    "name_zh": "卡带展签",
+    "name_en": "Console Cartridge Index",
+    "category": "retro",
+    "mode": "dark",
+    "palette": {
+      "background": "#191E2B",
+      "surface": "#282F43",
+      "text": "#F0F3FC",
+      "muted": "#B8C2DB",
+      "accent": "#A8C5FF",
+      "secondary": "#657EA9",
+      "border": "#52586A",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "copper-eclipse-notes",
+    "name_zh": "赤铜蚀记",
+    "name_en": "Copper Eclipse Notes",
+    "category": "editorial",
+    "mode": "dark",
+    "palette": {
+      "background": "#252626",
+      "surface": "#333332",
+      "text": "#F3F0E8",
+      "muted": "#C3C0B3",
+      "accent": "#F7C191",
+      "secondary": "#816750",
+      "border": "#5B5B58",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "copper-probe",
+    "name_zh": "铜尺检修",
+    "name_en": "Copper Probe",
+    "category": "featured",
+    "mode": "dark",
+    "palette": {
+      "background": "#22211B",
+      "surface": "#37332A",
+      "text": "#F6EDD9",
+      "muted": "#CFC2A2",
+      "accent": "#FFCE77",
+      "secondary": "#8E7044",
+      "border": "#5F5A4F",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "copper-quiltmeter",
+    "name_zh": "铜面保温表",
+    "name_en": "Copper Quiltmeter",
+    "category": "retro",
+    "mode": "dark",
+    "palette": {
+      "background": "#2B211B",
+      "surface": "#402F24",
+      "text": "#F9EEE2",
+      "muted": "#D6BCA5",
+      "accent": "#F8BC8A",
+      "secondary": "#9F6F50",
+      "border": "#67574C",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "cordovan-shoe-lasts",
+    "name_zh": "栗皮鞋楦单",
+    "name_en": "Cordovan Shoe Lasts",
+    "category": "retro",
+    "mode": "dark",
+    "palette": {
+      "background": "#2D1E23",
+      "surface": "#3F2B30",
+      "text": "#F8EEE3",
+      "muted": "#D5BEC1",
+      "accent": "#F6BBA5",
+      "secondary": "#81596B",
+      "border": "#665456",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "cornsilk-language-post",
+    "name_zh": "玉须词语邮局",
+    "name_en": "Cornsilk Language Post",
+    "category": "playful",
+    "mode": "light",
+    "palette": {
+      "background": "#FAF3CF",
+      "surface": "#FFFBED",
+      "text": "#373120",
+      "muted": "#645C3F",
+      "accent": "#6E4B07",
+      "secondary": "#EED057",
+      "border": "#D5D1C2",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "cream-caliper",
+    "name_zh": "奶白卡尺",
+    "name_en": "Cream Caliper",
+    "category": "retro",
+    "mode": "light",
+    "palette": {
+      "background": "#F1E9D9",
+      "surface": "#FCF5E6",
+      "text": "#332E2A",
+      "muted": "#645850",
+      "accent": "#7B3A29",
+      "secondary": "#DCB18F",
+      "border": "#D2C1AA",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "creamletter-press-rack",
+    "name_zh": "奶白铅字架",
+    "name_en": "Creamletter Press Rack",
+    "category": "retro",
+    "mode": "light",
+    "palette": {
+      "background": "#F3EAD8",
+      "surface": "#FFF8E8",
+      "text": "#382E23",
+      "muted": "#675948",
+      "accent": "#795334",
+      "secondary": "#C2AB7E",
+      "border": "#D5CEBF",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "crease-reports",
+    "name_zh": "折痕工单",
+    "name_en": "Crease Reports",
+    "category": "minimal",
+    "mode": "dark",
+    "palette": {
+      "background": "#1E252C",
+      "surface": "#2A3540",
+      "text": "#EDF4F9",
+      "muted": "#B2C2CC",
+      "accent": "#A7CCED",
+      "secondary": "#59718D",
+      "border": "#535D67",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "cue-confetti",
+    "name_zh": "彩屑唱片点",
+    "name_en": "Cue Confetti",
+    "category": "playful",
+    "mode": "dark",
+    "palette": {
+      "background": "#251D2B",
+      "surface": "#362940",
+      "text": "#F7EEF9",
+      "muted": "#D5B9D7",
+      "accent": "#F8AEDC",
+      "secondary": "#90678D",
+      "border": "#5F5267",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "denim-toolroll",
+    "name_zh": "丹宁工具卷",
+    "name_en": "Denim Tool Roll",
+    "category": "retro",
+    "mode": "dark",
+    "palette": {
+      "background": "#172637",
+      "surface": "#22364B",
+      "text": "#EEF2F8",
+      "muted": "#B7C7D8",
+      "accent": "#E7BF83",
+      "secondary": "#637F9C",
+      "border": "#3F5671",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "dewline-letters",
+    "name_zh": "露青字信",
+    "name_en": "Dewline Letters",
+    "category": "playful",
+    "mode": "light",
+    "palette": {
+      "background": "#EAF6EC",
+      "surface": "#F8FFF8",
+      "text": "#23352B",
+      "muted": "#4D6356",
+      "accent": "#246446",
+      "secondary": "#B2DEC1",
+      "border": "#CBD5CD",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "dial-critic",
+    "name_zh": "夜盘乐评",
+    "name_en": "Dial Critic",
+    "category": "editorial",
+    "mode": "dark",
+    "palette": {
+      "background": "#19272A",
+      "surface": "#263638",
+      "text": "#EDF7F6",
+      "muted": "#B3C8C6",
+      "accent": "#96D8D6",
+      "secondary": "#4E8185",
+      "border": "#505F60",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "dress-museum-plates",
+    "name_zh": "衣藏图版",
+    "name_en": "Dress Museum Plates",
+    "category": "editorial",
+    "mode": "dark",
+    "palette": {
+      "background": "#242020",
+      "surface": "#322B29",
+      "text": "#F8EFE5",
+      "muted": "#CFBBAE",
+      "accent": "#F4BC90",
+      "secondary": "#936950",
+      "border": "#5C5450",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "ebon-encore-mix",
+    "name_zh": "乌木返听",
+    "name_en": "Ebon Encore Mix",
+    "category": "dark-dashboard",
+    "mode": "dark",
+    "palette": {
+      "background": "#202126",
+      "surface": "#2D3038",
+      "text": "#F1F0ED",
+      "muted": "#C3C1C6",
+      "accent": "#F7D7A4",
+      "secondary": "#766E9A",
+      "border": "#56585E",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "ember-loadshare",
+    "name_zh": "余烬分载台",
+    "name_en": "Ember Loadshare",
+    "category": "dark-dashboard",
+    "mode": "dark",
+    "palette": {
+      "background": "#261C1A",
+      "surface": "#382925",
+      "text": "#F8ECE4",
+      "muted": "#CCB4A6",
+      "accent": "#F6A679",
+      "secondary": "#9C564E",
+      "border": "#60524D",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "ember-patch",
+    "name_zh": "余火拼布",
+    "name_en": "Ember Patch",
+    "category": "playful",
+    "mode": "dark",
+    "palette": {
+      "background": "#2E1E20",
+      "surface": "#402A2C",
+      "text": "#F9EEE9",
+      "muted": "#D5B9B3",
+      "accent": "#F6B4A0",
+      "secondary": "#A26460",
+      "border": "#675354",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "enamel-fader",
+    "name_zh": "搪瓷推子",
+    "name_en": "Enamel Fader",
+    "category": "retro",
+    "mode": "light",
+    "palette": {
+      "background": "#EEEBDD",
+      "surface": "#FBFAF1",
+      "text": "#2A2D26",
+      "muted": "#575B4E",
+      "accent": "#4D5E34",
+      "secondary": "#C8CDAB",
+      "border": "#CFCFC6",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "evening-margins",
+    "name_zh": "暮色体感",
+    "name_en": "Evening Margins",
+    "category": "minimal",
+    "mode": "dark",
+    "palette": {
+      "background": "#231D2A",
+      "surface": "#312838",
+      "text": "#F5EDF9",
+      "muted": "#C9B7D1",
+      "accent": "#E6AFE5",
+      "secondary": "#855B88",
+      "border": "#5A5161",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "fanlight-fashion-cuts",
+    "name_zh": "花窗衣样",
+    "name_en": "Fanlight Fashion Cuts",
+    "category": "editorial",
+    "mode": "light",
+    "palette": {
+      "background": "#F5EEE6",
+      "surface": "#FFFAF6",
+      "text": "#33252B",
+      "muted": "#67545D",
+      "accent": "#8D3459",
+      "secondary": "#D6ACB7",
+      "border": "#D4CDCB",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "fennel-study-rail",
+    "name_zh": "茴青研习轨",
+    "name_en": "Fennel Study Rail",
+    "category": "minimal",
+    "mode": "light",
+    "palette": {
+      "background": "#E8EDDA",
+      "surface": "#F8FBEF",
+      "text": "#2A3720",
+      "muted": "#4E5D42",
+      "accent": "#3F5E2C",
+      "secondary": "#B2C67B",
+      "border": "#CDD2C4",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "fig-with-margins",
+    "name_zh": "无花果边注",
+    "name_en": "Fig Marginalia",
+    "category": "editorial",
+    "mode": "light",
+    "palette": {
+      "background": "#F6EBEF",
+      "surface": "#FEF6F8",
+      "text": "#392634",
+      "muted": "#6A4C5F",
+      "accent": "#823751",
+      "secondary": "#EBC2D3",
+      "border": "#DABBCB",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "flax-freight-tariff",
+    "name_zh": "亚麻运价簿",
+    "name_en": "Flax Freight Tariff",
+    "category": "featured",
+    "mode": "light",
+    "palette": {
+      "background": "#F0E7D9",
+      "surface": "#FDF7ED",
+      "text": "#31271E",
+      "muted": "#645341",
+      "accent": "#764518",
+      "secondary": "#C4AB91",
+      "border": "#D2CBC2",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "flint-interval",
+    "name_zh": "燧石间隔",
+    "name_en": "Flint Interval",
+    "category": "minimal",
+    "mode": "dark",
+    "palette": {
+      "background": "#191A18",
+      "surface": "#252723",
+      "text": "#F5F1E7",
+      "muted": "#B7B9AE",
+      "accent": "#D0D7A2",
+      "secondary": "#7F8B75",
+      "border": "#41423A",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "focus-witness",
+    "name_zh": "焦点见证",
+    "name_en": "Focus Witness",
+    "category": "dark-dashboard",
+    "mode": "dark",
+    "palette": {
+      "background": "#241F2C",
+      "surface": "#362D43",
+      "text": "#F5EDF9",
+      "muted": "#C7B8D5",
+      "accent": "#DCC0F5",
+      "secondary": "#846C9C",
+      "border": "#5E5569",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "fog-coordinates",
+    "name_zh": "淡雾经纬",
+    "name_en": "Fog Coordinates",
+    "category": "minimal",
+    "mode": "light",
+    "palette": {
+      "background": "#EDF2F2",
+      "surface": "#F7FBFB",
+      "text": "#1D2E34",
+      "muted": "#465B63",
+      "accent": "#215E65",
+      "secondary": "#ACD5CE",
+      "border": "#C7D7D7",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "freewheel-catalog",
+    "name_zh": "飞轮旧谱",
+    "name_en": "Freewheel Catalog",
+    "category": "retro",
+    "mode": "light",
+    "palette": {
+      "background": "#F9ECDC",
+      "surface": "#FFF8EB",
+      "text": "#3A2C23",
+      "muted": "#695341",
+      "accent": "#82422E",
+      "secondary": "#E1A380",
+      "border": "#D6CDC1",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "frosted-keel",
+    "name_zh": "霜面龙骨",
+    "name_en": "Frosted Keel",
+    "category": "featured",
+    "mode": "dark",
+    "palette": {
+      "background": "#14282D",
+      "surface": "#1E383F",
+      "text": "#E7F5F1",
+      "muted": "#B1CDD0",
+      "accent": "#83E2CD",
+      "secondary": "#6A8F94",
+      "border": "#406168",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "gesso-type-study",
+    "name_zh": "石膏字形考",
+    "name_en": "Gesso Type Study",
+    "category": "editorial",
+    "mode": "light",
+    "palette": {
+      "background": "#ECE8E2",
+      "surface": "#FBF8F3",
+      "text": "#2B292D",
+      "muted": "#56535E",
+      "accent": "#554469",
+      "secondary": "#C4BBCE",
+      "border": "#CFCDC9",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "glacier-windshift",
+    "name_zh": "冰蓝阵风",
+    "name_en": "Glacier Windshift",
+    "category": "dark-dashboard",
+    "mode": "dark",
+    "palette": {
+      "background": "#13272D",
+      "surface": "#1F363D",
+      "text": "#E9F9FA",
+      "muted": "#ACCAD0",
+      "accent": "#8EDAE4",
+      "secondary": "#4D8993",
+      "border": "#495F65",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "graphite-handover",
+    "name_zh": "灰铅交房",
+    "name_en": "Graphite Handover",
+    "category": "minimal",
+    "mode": "dark",
+    "palette": {
+      "background": "#2A2625",
+      "surface": "#39332F",
+      "text": "#F6EFE7",
+      "muted": "#CBBFB4",
+      "accent": "#F3D295",
+      "secondary": "#7C675E",
+      "border": "#615A56",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "graphite-relay",
+    "name_zh": "石墨接力台",
+    "name_en": "Graphite Relay",
+    "category": "featured",
+    "mode": "dark",
+    "palette": {
+      "background": "#151F23",
+      "surface": "#202F34",
+      "text": "#F0F6F8",
+      "muted": "#ABBDC4",
+      "accent": "#99E2E5",
+      "secondary": "#4F7A85",
+      "border": "#4C595D",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "guava-swim-stamps",
+    "name_zh": "番石榴泳章",
+    "name_en": "Guava Swim Stamps",
+    "category": "playful",
+    "mode": "light",
+    "palette": {
+      "background": "#FFE4DB",
+      "surface": "#FFF6F1",
+      "text": "#442C2D",
+      "muted": "#745355",
+      "accent": "#9A364C",
+      "secondary": "#E6A98C",
+      "border": "#D8CCC8",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "gumdrop-museum-quest",
+    "name_zh": "胶糖展馆探路",
+    "name_en": "Gumdrop Museum Quest",
+    "category": "playful",
+    "mode": "light",
+    "palette": {
+      "background": "#FFF1D9",
+      "surface": "#FFFAF0",
+      "text": "#393124",
+      "muted": "#6F5A42",
+      "accent": "#934620",
+      "secondary": "#E9A95F",
+      "border": "#D5D0C5",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "gutters-and-bells",
+    "name_zh": "铃间画格",
+    "name_en": "Gutters and Bells",
+    "category": "editorial",
+    "mode": "light",
+    "palette": {
+      "background": "#FAEBE3",
+      "surface": "#FFFAF6",
+      "text": "#3A2733",
+      "muted": "#624B54",
+      "accent": "#852F4F",
+      "secondary": "#EBAC9F",
+      "border": "#D6CECD",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "hard-edition",
+    "name_zh": "硬边海报屋",
+    "name_en": "Hard Edition",
+    "category": "bold",
+    "mode": "light",
+    "palette": {
+      "background": "#F3E9F7",
+      "surface": "#FFFAFF",
+      "text": "#36273E",
+      "muted": "#60516A",
+      "accent": "#653F82",
+      "secondary": "#C5A6DE",
+      "border": "#D5CED6",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "hazard-paper-riso",
+    "name_zh": "信黄印报名",
+    "name_en": "Hazard Paper Riso",
+    "category": "bold",
+    "mode": "light",
+    "palette": {
+      "background": "#F9ED8D",
+      "surface": "#FFF7BF",
+      "text": "#342D24",
+      "muted": "#605340",
+      "accent": "#78462C",
+      "secondary": "#DA774A",
+      "border": "#D4CD9E",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "heather-transit-pulse",
+    "name_zh": "石南旅运脉搏",
+    "name_en": "Heather Transit Pulse",
+    "category": "dark-dashboard",
+    "mode": "dark",
+    "palette": {
+      "background": "#2B2231",
+      "surface": "#3D3245",
+      "text": "#F8EFF6",
+      "muted": "#CFBDCF",
+      "accent": "#F3BCD9",
+      "secondary": "#866B9C",
+      "border": "#645A6A",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "honeycomb-rooms",
+    "name_zh": "蜜格会议室",
+    "name_en": "Honeycomb Rooms",
+    "category": "featured",
+    "mode": "light",
+    "palette": {
+      "background": "#FAF1DC",
+      "surface": "#FFFBF0",
+      "text": "#373125",
+      "muted": "#655742",
+      "accent": "#7A5019",
+      "secondary": "#E7CA85",
+      "border": "#D5D1C5",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "hot-punch-card",
+    "name_zh": "热粉打孔卡",
+    "name_en": "Hot Punch Card",
+    "category": "bold",
+    "mode": "light",
+    "palette": {
+      "background": "#FFCDE1",
+      "surface": "#FFE2EC",
+      "text": "#391731",
+      "muted": "#6D3A5D",
+      "accent": "#7A1B57",
+      "secondary": "#F687A9",
+      "border": "#C97093",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "ice-hall-monitor",
+    "name_zh": "冰厅监测",
+    "name_en": "Ice Hall Monitor",
+    "category": "dark-dashboard",
+    "mode": "dark",
+    "palette": {
+      "background": "#172126",
+      "surface": "#243139",
+      "text": "#F0F6FB",
+      "muted": "#BACAD2",
+      "accent": "#A2DDE9",
+      "secondary": "#698A9C",
+      "border": "#40545F",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "indigo-bookcart",
+    "name_zh": "靛夜书车",
+    "name_en": "Indigo Bookcart",
+    "category": "editorial",
+    "mode": "dark",
+    "palette": {
+      "background": "#191C33",
+      "surface": "#252A49",
+      "text": "#ECF0FF",
+      "muted": "#AEB8D8",
+      "accent": "#BAC7FF",
+      "secondary": "#646C9C",
+      "border": "#4F546F",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "indigo-sprint-bracket",
+    "name_zh": "靛线冲线表",
+    "name_en": "Indigo Sprint Bracket",
+    "category": "bold",
+    "mode": "dark",
+    "palette": {
+      "background": "#1C2142",
+      "surface": "#292F55",
+      "text": "#EEF1FF",
+      "muted": "#B9C9F5",
+      "accent": "#CADBFF",
+      "secondary": "#7866C5",
+      "border": "#525879",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "inkberry-karaoke-room",
+    "name_zh": "墨莓点唱间",
+    "name_en": "Inkberry Karaoke Room",
+    "category": "playful",
+    "mode": "dark",
+    "palette": {
+      "background": "#281D32",
+      "surface": "#392B45",
+      "text": "#F6EDF8",
+      "muted": "#CDBBD4",
+      "accent": "#F5B4C5",
+      "secondary": "#916CB0",
+      "border": "#61546B",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "inkwell-acoustics",
+    "name_zh": "墨池声工",
+    "name_en": "Inkwell Acoustics",
+    "category": "featured",
+    "mode": "dark",
+    "palette": {
+      "background": "#231C21",
+      "surface": "#332833",
+      "text": "#F6EDF2",
+      "muted": "#C9B7BF",
+      "accent": "#E8ABCA",
+      "secondary": "#805976",
+      "border": "#5C515B",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "inkwell-dispatch",
+    "name_zh": "墨池通讯",
+    "name_en": "Inkwell Dispatch",
+    "category": "editorial",
+    "mode": "dark",
+    "palette": {
+      "background": "#211E28",
+      "surface": "#312B3B",
+      "text": "#F8F0F3",
+      "muted": "#CFC1CB",
+      "accent": "#E3DB9C",
+      "secondary": "#9987A7",
+      "border": "#53465E",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "intersection-poster",
+    "name_zh": "路口大字报",
+    "name_en": "Intersection Poster",
+    "category": "bold",
+    "mode": "light",
+    "palette": {
+      "background": "#FFF1D0",
+      "surface": "#FFFBF1",
+      "text": "#292B28",
+      "muted": "#56574C",
+      "accent": "#8C271E",
+      "secondary": "#F68B55",
+      "border": "#D2CFC7",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "ironwood-fund-mirror",
+    "name_zh": "铁木募资镜",
+    "name_en": "Ironwood Fund Mirror",
+    "category": "dark-dashboard",
+    "mode": "light",
+    "palette": {
+      "background": "#EEF0E2",
+      "surface": "#FCFCF2",
+      "text": "#282E26",
+      "muted": "#53604E",
+      "accent": "#405A38",
+      "secondary": "#BFC879",
+      "border": "#CFD1C7",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "ivory-editorial",
+    "name_zh": "象牙页签",
+    "name_en": "Ivory Editorial",
+    "category": "minimal",
+    "mode": "light",
+    "palette": {
+      "background": "#F8F1E5",
+      "surface": "#FFFAF0",
+      "text": "#29221D",
+      "muted": "#63554A",
+      "accent": "#8A493A",
+      "secondary": "#EBD0BA",
+      "border": "#D9C7B3",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "ivory-ham-logbook",
+    "name_zh": "象牙通联簿",
+    "name_en": "Ivory Ham Logbook",
+    "category": "retro",
+    "mode": "light",
+    "palette": {
+      "background": "#F0E9D7",
+      "surface": "#FCF8EC",
+      "text": "#302A22",
+      "muted": "#655847",
+      "accent": "#7B4A24",
+      "secondary": "#C4A887",
+      "border": "#D1CDC2",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "ivory-holds",
+    "name_zh": "象牙借阅单",
+    "name_en": "Ivory Holds",
+    "category": "minimal",
+    "mode": "light",
+    "palette": {
+      "background": "#F7F4E9",
+      "surface": "#FEFDF6",
+      "text": "#282B31",
+      "muted": "#55576A",
+      "accent": "#484D77",
+      "secondary": "#C6C4DB",
+      "border": "#D1D1CD",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "jellybean-toy-library",
+    "name_zh": "豆糖玩具借阅柜",
+    "name_en": "Jellybean Toy Library",
+    "category": "playful",
+    "mode": "light",
+    "palette": {
+      "background": "#FBEAF0",
+      "surface": "#FFF8FA",
+      "text": "#3D2C39",
+      "muted": "#70576B",
+      "accent": "#862A65",
+      "secondary": "#E5AEC7",
+      "border": "#D6CDD1",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "kiln-dust-stockout",
+    "name_zh": "窑灰缺货线",
+    "name_en": "Kiln Dust Stockout",
+    "category": "dark-dashboard",
+    "mode": "dark",
+    "palette": {
+      "background": "#2D2620",
+      "surface": "#41352B",
+      "text": "#F6EEE3",
+      "muted": "#D1C0AC",
+      "accent": "#F9D0A8",
+      "secondary": "#8E755C",
+      "border": "#675C52",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "lacquer-ticket",
+    "name_zh": "赤漆票根",
+    "name_en": "Lacquer Ticket",
+    "category": "retro",
+    "mode": "light",
+    "palette": {
+      "background": "#F7E3D5",
+      "surface": "#FEF0E4",
+      "text": "#431C1B",
+      "muted": "#735050",
+      "accent": "#9C211D",
+      "secondary": "#E4A18C",
+      "border": "#D3A198",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "lacustrine-scan",
+    "name_zh": "浅湖扫描台",
+    "name_en": "Lacustrine Scan",
+    "category": "featured",
+    "mode": "light",
+    "palette": {
+      "background": "#E3F1E9",
+      "surface": "#F1FCF4",
+      "text": "#20382D",
+      "muted": "#4A6557",
+      "accent": "#256345",
+      "secondary": "#B9DBB9",
+      "border": "#AECABD",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "lead-nick",
+    "name_zh": "铅字缺口",
+    "name_en": "Lead Nick",
+    "category": "retro",
+    "mode": "light",
+    "palette": {
+      "background": "#F3EEE6",
+      "surface": "#FEFDF5",
+      "text": "#303030",
+      "muted": "#575652",
+      "accent": "#8A3735",
+      "secondary": "#C4AB96",
+      "border": "#D3D2CC",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "lemon-crate-launch",
+    "name_zh": "柠黄器材开箱",
+    "name_en": "Lemon Crate Launch",
+    "category": "bold",
+    "mode": "light",
+    "palette": {
+      "background": "#F5F03F",
+      "surface": "#FFFA8A",
+      "text": "#272818",
+      "muted": "#4B4C2C",
+      "accent": "#364817",
+      "secondary": "#EC8B47",
+      "border": "#D2CE72",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "lemon-cubby",
+    "name_zh": "柠黄格柜",
+    "name_en": "Lemon Cubby",
+    "category": "playful",
+    "mode": "light",
+    "palette": {
+      "background": "#FCF4D9",
+      "surface": "#FFFBEA",
+      "text": "#342A1A",
+      "muted": "#655634",
+      "accent": "#755308",
+      "secondary": "#F1D47D",
+      "border": "#D4CFBE",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "lilypad-postcards",
+    "name_zh": "睡莲明信片",
+    "name_en": "Lilypad Postcards",
+    "category": "playful",
+    "mode": "light",
+    "palette": {
+      "background": "#F0F3DF",
+      "surface": "#FBFDEE",
+      "text": "#2F3520",
+      "muted": "#545D3F",
+      "accent": "#515F22",
+      "secondary": "#D4DEA2",
+      "border": "#D0D3C3",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "lime-routecut",
+    "name_zh": "青柠剪径",
+    "name_en": "Lime Routecut",
+    "category": "bold",
+    "mode": "light",
+    "palette": {
+      "background": "#F2F3D6",
+      "surface": "#FBFCED",
+      "text": "#282D14",
+      "muted": "#545B37",
+      "accent": "#465D11",
+      "secondary": "#D5E48A",
+      "border": "#CFD1BF",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "linen-booking",
+    "name_zh": "亚麻订位",
+    "name_en": "Linen Booking",
+    "category": "minimal",
+    "mode": "light",
+    "palette": {
+      "background": "#F4F0E8",
+      "surface": "#FDF9F1",
+      "text": "#282421",
+      "muted": "#5E574C",
+      "accent": "#75513A",
+      "secondary": "#D9C2A6",
+      "border": "#D0CCC5",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "linen-custody-clock",
+    "name_zh": "素布交接钟",
+    "name_en": "Linen Custody Clock",
+    "category": "minimal",
+    "mode": "dark",
+    "palette": {
+      "background": "#232A23",
+      "surface": "#30382F",
+      "text": "#F2F5E8",
+      "muted": "#BECAB7",
+      "accent": "#D0E2A9",
+      "secondary": "#687F64",
+      "border": "#596056",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "loose-pieces-lab",
+    "name_zh": "散块拼图班",
+    "name_en": "Loose Pieces Lab",
+    "category": "playful",
+    "mode": "light",
+    "palette": {
+      "background": "#FFF9D8",
+      "surface": "#FFFCF1",
+      "text": "#313624",
+      "muted": "#545E42",
+      "accent": "#465C20",
+      "secondary": "#F1CA67",
+      "border": "#D4D2C6",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "magenta-proofroom",
+    "name_zh": "品红审稿间",
+    "name_en": "Magenta Proofroom",
+    "category": "bold",
+    "mode": "dark",
+    "palette": {
+      "background": "#2B1728",
+      "surface": "#41263A",
+      "text": "#F8ECF5",
+      "muted": "#D8B7CD",
+      "accent": "#FF9BDB",
+      "secondary": "#9C568D",
+      "border": "#675061",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "mahogany-rail-order",
+    "name_zh": "桃花木行车签",
+    "name_en": "Mahogany Rail Order",
+    "category": "retro",
+    "mode": "dark",
+    "palette": {
+      "background": "#302120",
+      "surface": "#402D2B",
+      "text": "#F9EEE0",
+      "muted": "#D3BBB4",
+      "accent": "#F2BBA3",
+      "secondary": "#89633F",
+      "border": "#675651",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "marmalade-market-letter",
+    "name_zh": "橘酱市集笺",
+    "name_en": "Marmalade Market Letter",
+    "category": "editorial",
+    "mode": "light",
+    "palette": {
+      "background": "#FFE9D0",
+      "surface": "#FFF7E8",
+      "text": "#412C1A",
+      "muted": "#6F5539",
+      "accent": "#903D14",
+      "secondary": "#EAB36F",
+      "border": "#D7CCBD",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "marshmallow-miles",
+    "name_zh": "棉糖里程",
+    "name_en": "Marshmallow Miles",
+    "category": "playful",
+    "mode": "light",
+    "palette": {
+      "background": "#F7ECF3",
+      "surface": "#FFF7FB",
+      "text": "#392637",
+      "muted": "#624B60",
+      "accent": "#802C76",
+      "secondary": "#E9BCD9",
+      "border": "#D5CBD2",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "matcha-habit",
+    "name_zh": "抹茶日习",
+    "name_en": "Matcha Habit",
+    "category": "playful",
+    "mode": "light",
+    "palette": {
+      "background": "#EEF4D3",
+      "surface": "#F8FBE7",
+      "text": "#263717",
+      "muted": "#526241",
+      "accent": "#3D671D",
+      "secondary": "#C8DD8B",
+      "border": "#C5D49C",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "mauve-settlement",
+    "name_zh": "暮绛交收台",
+    "name_en": "Mauve Settlement",
+    "category": "dark-dashboard",
+    "mode": "dark",
+    "palette": {
+      "background": "#231C29",
+      "surface": "#342A3A",
+      "text": "#F7EDF8",
+      "muted": "#CAB7D0",
+      "accent": "#E8B1E4",
+      "secondary": "#8B638B",
+      "border": "#5D5362",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "melon-sticker",
+    "name_zh": "甜瓜贴纸",
+    "name_en": "Melon Sticker",
+    "category": "playful",
+    "mode": "light",
+    "palette": {
+      "background": "#FFF0E5",
+      "surface": "#FFF9F3",
+      "text": "#3C281E",
+      "muted": "#6E5141",
+      "accent": "#9A4329",
+      "secondary": "#EDB79A",
+      "border": "#D6CDC6",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "meridian-runbook",
+    "name_zh": "子午应急册",
+    "name_en": "Meridian Runbook",
+    "category": "featured",
+    "mode": "light",
+    "palette": {
+      "background": "#F5EBEF",
+      "surface": "#FFF9FA",
+      "text": "#3A2A35",
+      "muted": "#654D60",
+      "accent": "#874567",
+      "secondary": "#DCA9BC",
+      "border": "#D6CED1",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "midnight-leaflet",
+    "name_zh": "夜海折报",
+    "name_en": "Midnight Leaflet",
+    "category": "editorial",
+    "mode": "dark",
+    "palette": {
+      "background": "#151F30",
+      "surface": "#1C2B41",
+      "text": "#F9EEE5",
+      "muted": "#C6C4D0",
+      "accent": "#F5C5A0",
+      "secondary": "#7386A6",
+      "border": "#445570",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "milkstone-release",
+    "name_zh": "乳石发布页",
+    "name_en": "Milkstone Release",
+    "category": "minimal",
+    "mode": "light",
+    "palette": {
+      "background": "#F7F3EE",
+      "surface": "#FFFDF8",
+      "text": "#2C2A31",
+      "muted": "#5A5364",
+      "accent": "#513B74",
+      "secondary": "#D7C8E3",
+      "border": "#D3D1CE",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "mint-mergegate",
+    "name_zh": "亮薄荷合并窗",
+    "name_en": "Mint Mergegate",
+    "category": "bold",
+    "mode": "dark",
+    "palette": {
+      "background": "#122821",
+      "surface": "#20382E",
+      "text": "#E9F9EC",
+      "muted": "#AED0BB",
+      "accent": "#8DF0B6",
+      "secondary": "#4E886A",
+      "border": "#4A6156",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "mint-rim-boulders",
+    "name_zh": "薄荷岩缘赛",
+    "name_en": "Mint Rim Boulders",
+    "category": "bold",
+    "mode": "light",
+    "palette": {
+      "background": "#D6F5DB",
+      "surface": "#F0FFF0",
+      "text": "#20302A",
+      "muted": "#48644E",
+      "accent": "#205A3A",
+      "secondary": "#FF9F27",
+      "border": "#C4D4C6",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "mist-ingredient",
+    "name_zh": "灰雾组成板",
+    "name_en": "Mist Ingredient",
+    "category": "featured",
+    "mode": "light",
+    "palette": {
+      "background": "#EEF2F7",
+      "surface": "#F9FBFD",
+      "text": "#233344",
+      "muted": "#4D5D6F",
+      "accent": "#345D86",
+      "secondary": "#B1C8E0",
+      "border": "#CCD1D6",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "mist-pocket",
+    "name_zh": "雾蓝口袋",
+    "name_en": "Mist Pocket",
+    "category": "minimal",
+    "mode": "light",
+    "palette": {
+      "background": "#EEF4F8",
+      "surface": "#FAFCFE",
+      "text": "#132C3C",
+      "muted": "#496273",
+      "accent": "#295C8B",
+      "secondary": "#C9E0F0",
+      "border": "#C7D6E0",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "moss-switchboard",
+    "name_zh": "藓绿接线台",
+    "name_en": "Moss Switchboard",
+    "category": "retro",
+    "mode": "dark",
+    "palette": {
+      "background": "#222B21",
+      "surface": "#303C2D",
+      "text": "#F1ECD9",
+      "muted": "#C2C7B1",
+      "accent": "#BCCE91",
+      "secondary": "#738A69",
+      "border": "#4A5945",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "moth-postcards",
+    "name_zh": "飞蛾识图邮片",
+    "name_en": "Moth Postcards",
+    "category": "playful",
+    "mode": "light",
+    "palette": {
+      "background": "#EDF2E4",
+      "surface": "#F9FFF2",
+      "text": "#30392B",
+      "muted": "#596454",
+      "accent": "#346448",
+      "secondary": "#BBD986",
+      "border": "#CFD5C8",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "mulberry-screening",
+    "name_zh": "桑墨放映",
+    "name_en": "Mulberry Screening",
+    "category": "editorial",
+    "mode": "dark",
+    "palette": {
+      "background": "#2B1929",
+      "surface": "#3A263B",
+      "text": "#F9EBF5",
+      "muted": "#D1B6CD",
+      "accent": "#F3B8DF",
+      "secondary": "#905C8B",
+      "border": "#624F62",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "navy-porthole",
+    "name_zh": "深海舷窗",
+    "name_en": "Navy Porthole",
+    "category": "retro",
+    "mode": "dark",
+    "palette": {
+      "background": "#16243A",
+      "surface": "#25354D",
+      "text": "#E9F2FF",
+      "muted": "#B9C9E0",
+      "accent": "#A7C6F7",
+      "secondary": "#5D79A2",
+      "border": "#4E5D72",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "nickel-pressmark",
+    "name_zh": "镍面印标",
+    "name_en": "Nickel Pressmark",
+    "category": "retro",
+    "mode": "light",
+    "palette": {
+      "background": "#DFE5E6",
+      "surface": "#EDF2F1",
+      "text": "#243333",
+      "muted": "#4A6263",
+      "accent": "#2B5964",
+      "secondary": "#B1CDD0",
+      "border": "#A7BABC",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "night-band-post",
+    "name_zh": "夜波收听帖",
+    "name_en": "Night Band Post",
+    "category": "retro",
+    "mode": "dark",
+    "palette": {
+      "background": "#1C2828",
+      "surface": "#2B3B37",
+      "text": "#EAF3E7",
+      "muted": "#B3C4B7",
+      "accent": "#A9E5AE",
+      "secondary": "#5C8365",
+      "border": "#53625C",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "night-pebble",
+    "name_zh": "夜石入睡",
+    "name_en": "Night Pebble",
+    "category": "playful",
+    "mode": "dark",
+    "palette": {
+      "background": "#192338",
+      "surface": "#28364D",
+      "text": "#ECFAFF",
+      "muted": "#B2C6DE",
+      "accent": "#A6D7F0",
+      "secondary": "#597EAD",
+      "border": "#515F72",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "oat-movement-card",
+    "name_zh": "燕麦步测",
+    "name_en": "Oat Movement Card",
+    "category": "minimal",
+    "mode": "light",
+    "palette": {
+      "background": "#F2EBDC",
+      "surface": "#FDF9ED",
+      "text": "#352D23",
+      "muted": "#685844",
+      "accent": "#785027",
+      "secondary": "#CDAF7F",
+      "border": "#D3CEC3",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "obsidian-telemetry",
+    "name_zh": "黑曜遥测",
+    "name_en": "Obsidian Telemetry",
+    "category": "dark-dashboard",
+    "mode": "dark",
+    "palette": {
+      "background": "#101418",
+      "surface": "#1A2129",
+      "text": "#EAF3F6",
+      "muted": "#A8B9C4",
+      "accent": "#59DFCB",
+      "secondary": "#537B88",
+      "border": "#354450",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "ochre-greenhouse",
+    "name_zh": "赭土温室台",
+    "name_en": "Ochre Greenhouse",
+    "category": "dark-dashboard",
+    "mode": "light",
+    "palette": {
+      "background": "#F9F0D9",
+      "surface": "#FFFCFA",
+      "text": "#372F21",
+      "muted": "#645844",
+      "accent": "#765616",
+      "secondary": "#D7B55D",
+      "border": "#D5D1CC",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "ochre-spareparts",
+    "name_zh": "赭黄备件",
+    "name_en": "Ochre Spare Parts",
+    "category": "retro",
+    "mode": "light",
+    "palette": {
+      "background": "#F9F0D9",
+      "surface": "#FFF9E8",
+      "text": "#322A1B",
+      "muted": "#61543A",
+      "accent": "#705108",
+      "secondary": "#E6CA80",
+      "border": "#D4CEBD",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "offset-open-studio",
+    "name_zh": "错印开放工坊",
+    "name_en": "Offset Open Studio",
+    "category": "bold",
+    "mode": "dark",
+    "palette": {
+      "background": "#251C2A",
+      "surface": "#362742",
+      "text": "#F7ECFB",
+      "muted": "#D0B9DC",
+      "accent": "#EDB6F4",
+      "secondary": "#8A639C",
+      "border": "#5F5069",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "olive-colophon",
+    "name_zh": "橄榄版权页",
+    "name_en": "Olive Colophon",
+    "category": "editorial",
+    "mode": "light",
+    "palette": {
+      "background": "#F0F0D7",
+      "surface": "#F9F9EA",
+      "text": "#282C19",
+      "muted": "#575B39",
+      "accent": "#4A641C",
+      "secondary": "#D6DB9C",
+      "border": "#C9CC9E",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "opal-contact-sheet",
+    "name_zh": "蛋白石样片板",
+    "name_en": "Opal Contact Sheet",
+    "category": "featured",
+    "mode": "light",
+    "palette": {
+      "background": "#F3E8EE",
+      "surface": "#FFF5FA",
+      "text": "#372533",
+      "muted": "#684F60",
+      "accent": "#824467",
+      "secondary": "#E9C6DB",
+      "border": "#DBC4D3",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "opal-threadboard",
+    "name_zh": "蛋白石线框板",
+    "name_en": "Opal Threadboard",
+    "category": "featured",
+    "mode": "light",
+    "palette": {
+      "background": "#EFF0F8",
+      "surface": "#FBF9FF",
+      "text": "#28263F",
+      "muted": "#55506F",
+      "accent": "#5B4190",
+      "secondary": "#CEC0E9",
+      "border": "#CFCDD7",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "orange-hardbound",
+    "name_zh": "橘脊硬装",
+    "name_en": "Orange Hardbound",
+    "category": "bold",
+    "mode": "light",
+    "palette": {
+      "background": "#FFEDDB",
+      "surface": "#FFF7EC",
+      "text": "#3C2119",
+      "muted": "#725044",
+      "accent": "#9C3E16",
+      "secondary": "#F3B982",
+      "border": "#D6CAC0",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "orange-landing-strip",
+    "name_zh": "橙色落点带",
+    "name_en": "Orange Landing Strip",
+    "category": "bold",
+    "mode": "light",
+    "palette": {
+      "background": "#FFCE96",
+      "surface": "#FFE6C6",
+      "text": "#302015",
+      "muted": "#66452F",
+      "accent": "#7C2C0E",
+      "secondary": "#D88960",
+      "border": "#C78B57",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "orchid-print-battle",
+    "name_zh": "兰红众投样",
+    "name_en": "Orchid Print Battle",
+    "category": "bold",
+    "mode": "dark",
+    "palette": {
+      "background": "#2F172D",
+      "surface": "#47253F",
+      "text": "#FFEAF4",
+      "muted": "#DAB6CE",
+      "accent": "#FFC1E4",
+      "secondary": "#8782BA",
+      "border": "#6E4E65",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "oxidized-commit",
+    "name_zh": "铜锈补丁",
+    "name_en": "Oxidized Commit",
+    "category": "dark-dashboard",
+    "mode": "dark",
+    "palette": {
+      "background": "#152521",
+      "surface": "#22392F",
+      "text": "#EBF5ED",
+      "muted": "#A9C8B7",
+      "accent": "#95E2BD",
+      "secondary": "#488668",
+      "border": "#4C6057",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "pale-cistern",
+    "name_zh": "陶白水位",
+    "name_en": "Pale Cistern",
+    "category": "minimal",
+    "mode": "light",
+    "palette": {
+      "background": "#F4EEE7",
+      "surface": "#FDF8F2",
+      "text": "#2B2620",
+      "muted": "#615747",
+      "accent": "#73501D",
+      "secondary": "#E9D7A4",
+      "border": "#D9CCBB",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "paper-red-night-market",
+    "name_zh": "纸红夜市排摊",
+    "name_en": "Paper Red Night Market",
+    "category": "bold",
+    "mode": "light",
+    "palette": {
+      "background": "#FFE1CC",
+      "surface": "#FFF4DF",
+      "text": "#47251C",
+      "muted": "#744F41",
+      "accent": "#9E291C",
+      "secondary": "#FDC25E",
+      "border": "#D8C9B6",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "paper-route-atlas",
+    "name_zh": "纸折街图",
+    "name_en": "Paper Route Atlas",
+    "category": "retro",
+    "mode": "light",
+    "palette": {
+      "background": "#F3EADA",
+      "surface": "#FFFCF3",
+      "text": "#38352C",
+      "muted": "#635B4F",
+      "accent": "#6D4C23",
+      "secondary": "#E6BB72",
+      "border": "#D5D2C9",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "paper-ticket-rail",
+    "name_zh": "灰纸检票",
+    "name_en": "Paper Ticket Rail",
+    "category": "retro",
+    "mode": "light",
+    "palette": {
+      "background": "#F8EDE2",
+      "surface": "#FFF8ED",
+      "text": "#3C2C22",
+      "muted": "#6B5242",
+      "accent": "#865037",
+      "secondary": "#E2BBA6",
+      "border": "#D6CDC2",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "peach-errand-cloud",
+    "name_zh": "蜜桃跑腿云",
+    "name_en": "Peach Errand Cloud",
+    "category": "playful",
+    "mode": "light",
+    "palette": {
+      "background": "#FFEBE1",
+      "surface": "#FFF7F1",
+      "text": "#44261E",
+      "muted": "#795347",
+      "accent": "#B13E29",
+      "secondary": "#F7C2A9",
+      "border": "#EFBAA8",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "peach-mouthful",
+    "name_zh": "蜜桃发音卡",
+    "name_en": "Peach Mouthful",
+    "category": "playful",
+    "mode": "light",
+    "palette": {
+      "background": "#FBEAF2",
+      "surface": "#FFF8FB",
+      "text": "#422936",
+      "muted": "#704E60",
+      "accent": "#8D3764",
+      "secondary": "#E8A8CE",
+      "border": "#D7CDD2",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "pear-receivable",
+    "name_zh": "梨晶应收席",
+    "name_en": "Pear Receivable",
+    "category": "featured",
+    "mode": "light",
+    "palette": {
+      "background": "#EDF1D7",
+      "surface": "#F9FBEB",
+      "text": "#2D361C",
+      "muted": "#576241",
+      "accent": "#465822",
+      "secondary": "#AEC33F",
+      "border": "#CED2C0",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "pearl-waymarks",
+    "name_zh": "珠灰步志",
+    "name_en": "Pearl Waymarks",
+    "category": "editorial",
+    "mode": "light",
+    "palette": {
+      "background": "#F4F1F4",
+      "surface": "#FEFCFF",
+      "text": "#312631",
+      "muted": "#645667",
+      "accent": "#66457D",
+      "secondary": "#DBCCE5",
+      "border": "#D3CFD4",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "periwinkle-drift",
+    "name_zh": "长春花漂流",
+    "name_en": "Periwinkle Drift",
+    "category": "playful",
+    "mode": "light",
+    "palette": {
+      "background": "#F1ECFF",
+      "surface": "#F9F6FF",
+      "text": "#342650",
+      "muted": "#614F7A",
+      "accent": "#6440A5",
+      "secondary": "#D7C6FF",
+      "border": "#D7C9EC",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "petrol-archive",
+    "name_zh": "汽蓝档案盘",
+    "name_en": "Petrol Archive",
+    "category": "featured",
+    "mode": "dark",
+    "palette": {
+      "background": "#13282D",
+      "surface": "#223B42",
+      "text": "#E9F6F6",
+      "muted": "#ACC8CC",
+      "accent": "#A3DADD",
+      "secondary": "#538994",
+      "border": "#4C6268",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "petrol-divelog",
+    "name_zh": "深汐潜记",
+    "name_en": "Petrol Dive Log",
+    "category": "dark-dashboard",
+    "mode": "dark",
+    "palette": {
+      "background": "#0D2326",
+      "surface": "#173237",
+      "text": "#E6F6F2",
+      "muted": "#ABD1CB",
+      "accent": "#66E4B4",
+      "secondary": "#537F83",
+      "border": "#34545B",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "phosphor-depot",
+    "name_zh": "磷火货台",
+    "name_en": "Phosphor Depot",
+    "category": "dark-dashboard",
+    "mode": "dark",
+    "palette": {
+      "background": "#1A2013",
+      "surface": "#252F19",
+      "text": "#F0F5E6",
+      "muted": "#C6CDAF",
+      "accent": "#C7E45B",
+      "secondary": "#7D8E50",
+      "border": "#43512F",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "phosphor-turnaround",
+    "name_zh": "冷磷返场",
+    "name_en": "Phosphor Turnaround",
+    "category": "dark-dashboard",
+    "mode": "dark",
+    "palette": {
+      "background": "#1D2030",
+      "surface": "#2B3043",
+      "text": "#EDEDF8",
+      "muted": "#BCC2DE",
+      "accent": "#D9C4FF",
+      "secondary": "#547491",
+      "border": "#545869",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "pickle-strike",
+    "name_zh": "酸脆撞贴",
+    "name_en": "Pickle Strike",
+    "category": "bold",
+    "mode": "light",
+    "palette": {
+      "background": "#FFF4CA",
+      "surface": "#FFFDF1",
+      "text": "#303521",
+      "muted": "#565E42",
+      "accent": "#4B6322",
+      "secondary": "#EA8D3C",
+      "border": "#D4D3C5",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "pigeon-prompt",
+    "name_zh": "信鸽对白盒",
+    "name_en": "Pigeon Prompt",
+    "category": "playful",
+    "mode": "dark",
+    "palette": {
+      "background": "#192828",
+      "surface": "#273838",
+      "text": "#EDF5EB",
+      "muted": "#B2C7BB",
+      "accent": "#A7E6B5",
+      "secondary": "#547E70",
+      "border": "#51605E",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "pine-interval",
+    "name_zh": "松墨对拍",
+    "name_en": "Pine Interval",
+    "category": "minimal",
+    "mode": "dark",
+    "palette": {
+      "background": "#132421",
+      "surface": "#1F332D",
+      "text": "#E9F4EB",
+      "muted": "#ADC5B9",
+      "accent": "#ABE0B9",
+      "secondary": "#548C72",
+      "border": "#495C55",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "pink-oscilloscope",
+    "name_zh": "霓玫测迹",
+    "name_en": "Pink Oscilloscope",
+    "category": "dark-dashboard",
+    "mode": "dark",
+    "palette": {
+      "background": "#2A172B",
+      "surface": "#3B253E",
+      "text": "#FCEFFE",
+      "muted": "#D7BDD9",
+      "accent": "#F5AAEF",
+      "secondary": "#94638F",
+      "border": "#644F66",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "pink-repeater",
+    "name_zh": "绯红中继",
+    "name_en": "Pink Repeater",
+    "category": "dark-dashboard",
+    "mode": "dark",
+    "palette": {
+      "background": "#261728",
+      "surface": "#351D38",
+      "text": "#FBEAF0",
+      "muted": "#D4B7CA",
+      "accent": "#FF90C0",
+      "secondary": "#9A659F",
+      "border": "#583855",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "pistachio-paint-wall",
+    "name_zh": "开心果壁画墙",
+    "name_en": "Pistachio Paint Wall",
+    "category": "playful",
+    "mode": "light",
+    "palette": {
+      "background": "#E9F2DE",
+      "surface": "#FAFFEF",
+      "text": "#2D3924",
+      "muted": "#586D4C",
+      "accent": "#335A32",
+      "secondary": "#E3AA76",
+      "border": "#CFD5C4",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "plasma-gigwall",
+    "name_zh": "等离子演出墙",
+    "name_en": "Plasma Gigwall",
+    "category": "bold",
+    "mode": "dark",
+    "palette": {
+      "background": "#221934",
+      "surface": "#352643",
+      "text": "#F6ECFF",
+      "muted": "#CCB9D9",
+      "accent": "#E4B1FF",
+      "secondary": "#8860A2",
+      "border": "#5E506A",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "plum-puzzle-pantry",
+    "name_zh": "梅籽谜题柜",
+    "name_en": "Plum Puzzle Pantry",
+    "category": "playful",
+    "mode": "dark",
+    "palette": {
+      "background": "#2F2034",
+      "surface": "#423248",
+      "text": "#FBF0F6",
+      "muted": "#D6BFD6",
+      "accent": "#F6B9D8",
+      "secondary": "#875E7C",
+      "border": "#695A6D",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "plum-queue",
+    "name_zh": "墨梅候序",
+    "name_en": "Plum Queue",
+    "category": "minimal",
+    "mode": "dark",
+    "palette": {
+      "background": "#251D2B",
+      "surface": "#302437",
+      "text": "#F6EAF5",
+      "muted": "#CBB7CD",
+      "accent": "#E5B2CA",
+      "secondary": "#8E719A",
+      "border": "#59455D",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "pocket-parade",
+    "name_zh": "口袋巡摊",
+    "name_en": "Pocket Parade",
+    "category": "playful",
+    "mode": "light",
+    "palette": {
+      "background": "#FFF1E8",
+      "surface": "#FFFAF3",
+      "text": "#393122",
+      "muted": "#695847",
+      "accent": "#81521D",
+      "secondary": "#EAA05C",
+      "border": "#D5D0C7",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "pollen-dropzone",
+    "name_zh": "花黄投递区",
+    "name_en": "Pollen Dropzone",
+    "category": "bold",
+    "mode": "light",
+    "palette": {
+      "background": "#FFF182",
+      "surface": "#FFF7AF",
+      "text": "#2F2039",
+      "muted": "#664D48",
+      "accent": "#582292",
+      "secondary": "#F5A7A0",
+      "border": "#CBB84D",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "pool-blue-block",
+    "name_zh": "池蓝方场",
+    "name_en": "Pool Blue Block",
+    "category": "bold",
+    "mode": "light",
+    "palette": {
+      "background": "#B2EFFA",
+      "surface": "#DCF8FF",
+      "text": "#172D4C",
+      "muted": "#3F5B70",
+      "accent": "#402682",
+      "secondary": "#9A9DEA",
+      "border": "#70B9CE",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "poolside-transit-print",
+    "name_zh": "池蓝渡口大字",
+    "name_en": "Poolside Transit Print",
+    "category": "bold",
+    "mode": "light",
+    "palette": {
+      "background": "#DDF6F2",
+      "surface": "#F2FFFD",
+      "text": "#25333D",
+      "muted": "#486671",
+      "accent": "#065D73",
+      "secondary": "#FF846B",
+      "border": "#C7D4D5",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "porcelain-callback-stack",
+    "name_zh": "冷瓷回访栈",
+    "name_en": "Porcelain Callback Stack",
+    "category": "dark-dashboard",
+    "mode": "dark",
+    "palette": {
+      "background": "#232A34",
+      "surface": "#303D4D",
+      "text": "#EDF4F9",
+      "muted": "#B6C9D3",
+      "accent": "#9EE2DD",
+      "secondary": "#5D748F",
+      "border": "#586371",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "porcelain-shift",
+    "name_zh": "素瓷轮值",
+    "name_en": "Porcelain Shift",
+    "category": "minimal",
+    "mode": "light",
+    "palette": {
+      "background": "#F6F1F3",
+      "surface": "#FFFBFC",
+      "text": "#32242C",
+      "muted": "#684F5D",
+      "accent": "#883151",
+      "secondary": "#E7BCD0",
+      "border": "#E0CED7",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "porcelain-weather-dial",
+    "name_zh": "白瓷候温盘",
+    "name_en": "Porcelain Weather Dial",
+    "category": "retro",
+    "mode": "light",
+    "palette": {
+      "background": "#EBF1EA",
+      "surface": "#F9FDF4",
+      "text": "#273537",
+      "muted": "#50636A",
+      "accent": "#225B66",
+      "secondary": "#C2BF95",
+      "border": "#CDD3CC",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "porch-transcripts",
+    "name_zh": "门廊口述",
+    "name_en": "Porch Transcripts",
+    "category": "editorial",
+    "mode": "light",
+    "palette": {
+      "background": "#EEEDE4",
+      "surface": "#FDFCF2",
+      "text": "#303229",
+      "muted": "#5B604B",
+      "accent": "#4D5D27",
+      "secondary": "#C9D4A2",
+      "border": "#D2D2C8",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "porphyry-tags",
+    "name_zh": "斑岩标签集",
+    "name_en": "Porphyry Tags",
+    "category": "featured",
+    "mode": "light",
+    "palette": {
+      "background": "#F5EAF0",
+      "surface": "#FFF8FC",
+      "text": "#35252F",
+      "muted": "#645060",
+      "accent": "#834365",
+      "secondary": "#DCB4CE",
+      "border": "#D5CCD1",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "powderway-pets",
+    "name_zh": "雾蓝宠托",
+    "name_en": "Powderway Pets",
+    "category": "playful",
+    "mode": "light",
+    "palette": {
+      "background": "#EAF0FF",
+      "surface": "#F7FAFF",
+      "text": "#252C45",
+      "muted": "#505A78",
+      "accent": "#3E5599",
+      "secondary": "#BACAF2",
+      "border": "#CBCFD8",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "pumice-ferry",
+    "name_zh": "浮石船票",
+    "name_en": "Pumice Ferry",
+    "category": "featured",
+    "mode": "light",
+    "palette": {
+      "background": "#E8F1EA",
+      "surface": "#F6FFF8",
+      "text": "#1F3935",
+      "muted": "#4A6156",
+      "accent": "#1E6251",
+      "secondary": "#B2D5B5",
+      "border": "#C9D5CF",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "queue-cuts",
+    "name_zh": "错口入场券",
+    "name_en": "Queue Cuts",
+    "category": "bold",
+    "mode": "dark",
+    "palette": {
+      "background": "#221E1D",
+      "surface": "#342B29",
+      "text": "#F8EEE5",
+      "muted": "#D2BEB0",
+      "accent": "#FFA77F",
+      "secondary": "#A26552",
+      "border": "#5D5450",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "quiet-keystones",
+    "name_zh": "静拱词库",
+    "name_en": "Quiet Keystones",
+    "category": "minimal",
+    "mode": "dark",
+    "palette": {
+      "background": "#1C2326",
+      "surface": "#2B3436",
+      "text": "#EDF2F3",
+      "muted": "#AEBDBE",
+      "accent": "#A7DCC9",
+      "secondary": "#577F7B",
+      "border": "#545C5E",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "rack-approval",
+    "name_zh": "机架签批",
+    "name_en": "Rack Approval",
+    "category": "dark-dashboard",
+    "mode": "dark",
+    "palette": {
+      "background": "#202324",
+      "surface": "#303539",
+      "text": "#EAEFF0",
+      "muted": "#B6C3C9",
+      "accent": "#C3DDF0",
+      "secondary": "#607687",
+      "border": "#575C5F",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "rain-proof-sheet",
+    "name_zh": "阴雨校样",
+    "name_en": "Rain Proof Sheet",
+    "category": "editorial",
+    "mode": "light",
+    "palette": {
+      "background": "#ECF1EF",
+      "surface": "#F9FCFA",
+      "text": "#1D3230",
+      "muted": "#52665F",
+      "accent": "#285F55",
+      "secondary": "#BEDBD0",
+      "border": "#C6D8CF",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "raincore-station",
+    "name_zh": "雨芯测站",
+    "name_en": "Raincore Station",
+    "category": "featured",
+    "mode": "light",
+    "palette": {
+      "background": "#DDEBE9",
+      "surface": "#F4FCF9",
+      "text": "#183435",
+      "muted": "#435D5D",
+      "accent": "#195C52",
+      "secondary": "#CE9D76",
+      "border": "#C6D2D0",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "raku-lesson-lab",
+    "name_zh": "裂釉示教台",
+    "name_en": "Raku Lesson Lab",
+    "category": "featured",
+    "mode": "dark",
+    "palette": {
+      "background": "#302219",
+      "surface": "#402C20",
+      "text": "#FFF1DD",
+      "muted": "#DEC4A8",
+      "accent": "#FFC07C",
+      "secondary": "#A65842",
+      "border": "#685548",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "ramp-interline",
+    "name_zh": "坡道转运行",
+    "name_en": "Ramp Interline",
+    "category": "dark-dashboard",
+    "mode": "dark",
+    "palette": {
+      "background": "#22251B",
+      "surface": "#333725",
+      "text": "#F5F7E4",
+      "muted": "#C1C7A7",
+      "accent": "#D5E979",
+      "secondary": "#7A8A45",
+      "border": "#5C5F4D",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "red-assembly",
+    "name_zh": "红墙装配",
+    "name_en": "Red Assembly",
+    "category": "bold",
+    "mode": "dark",
+    "palette": {
+      "background": "#391015",
+      "surface": "#50161F",
+      "text": "#FFF2E7",
+      "muted": "#E4C1BE",
+      "accent": "#F8DD95",
+      "secondary": "#BA6E73",
+      "border": "#833744",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "red-switchlog",
+    "name_zh": "砖红开关簿",
+    "name_en": "Red Switchlog",
+    "category": "retro",
+    "mode": "dark",
+    "palette": {
+      "background": "#2E1A1A",
+      "surface": "#422829",
+      "text": "#FAEDE7",
+      "muted": "#D5B8AE",
+      "accent": "#F8A795",
+      "secondary": "#A56655",
+      "border": "#695151",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "redline-glyphs",
+    "name_zh": "红线字样",
+    "name_en": "Redline Glyphs",
+    "category": "bold",
+    "mode": "light",
+    "palette": {
+      "background": "#FDECE5",
+      "surface": "#FFFAF8",
+      "text": "#31282C",
+      "muted": "#604F55",
+      "accent": "#902B4A",
+      "secondary": "#EFA8BB",
+      "border": "#D4CECD",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "reed-calendar",
+    "name_zh": "苇青日历",
+    "name_en": "Reed Calendar",
+    "category": "minimal",
+    "mode": "light",
+    "palette": {
+      "background": "#F0F3E6",
+      "surface": "#F8FAF1",
+      "text": "#273322",
+      "muted": "#4D6347",
+      "accent": "#465F25",
+      "secondary": "#D5DFB3",
+      "border": "#CCD7C1",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "reed-docking",
+    "name_zh": "芦灰车桩",
+    "name_en": "Reed Docking",
+    "category": "minimal",
+    "mode": "light",
+    "palette": {
+      "background": "#EDF2E9",
+      "surface": "#FAFFF7",
+      "text": "#22312B",
+      "muted": "#4A5B51",
+      "accent": "#235D48",
+      "secondary": "#BCE0BB",
+      "border": "#CDD4CC",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "return-circuit",
+    "name_zh": "回件电路",
+    "name_en": "Return Circuit",
+    "category": "dark-dashboard",
+    "mode": "dark",
+    "palette": {
+      "background": "#22242A",
+      "surface": "#343742",
+      "text": "#F1EFF6",
+      "muted": "#BEC1D4",
+      "accent": "#F1BDCE",
+      "secondary": "#8A607A",
+      "border": "#5C5E68",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "rhubarb-index",
+    "name_zh": "胭脂索引",
+    "name_en": "Rhubarb Index",
+    "category": "editorial",
+    "mode": "light",
+    "palette": {
+      "background": "#F7E9E1",
+      "surface": "#FFF7EF",
+      "text": "#3E2227",
+      "muted": "#734C52",
+      "accent": "#9B3048",
+      "secondary": "#EAB6AA",
+      "border": "#E7C1BB",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "ribbon-recollections",
+    "name_zh": "缎带回忆录",
+    "name_en": "Ribbon Recollections",
+    "category": "editorial",
+    "mode": "dark",
+    "palette": {
+      "background": "#282229",
+      "surface": "#3B303A",
+      "text": "#F6EAF1",
+      "muted": "#CFB8C5",
+      "accent": "#F0AACA",
+      "secondary": "#8F6077",
+      "border": "#625760",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "riverglass-clock",
+    "name_zh": "川玻工时",
+    "name_en": "Riverglass Clock",
+    "category": "minimal",
+    "mode": "light",
+    "palette": {
+      "background": "#EDF4F5",
+      "surface": "#F9FCFC",
+      "text": "#1B3439",
+      "muted": "#435A61",
+      "accent": "#185A63",
+      "secondary": "#A8D3D0",
+      "border": "#CAD2D3",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "rivet-paper",
+    "name_zh": "铆钉维修纸",
+    "name_en": "Rivet Paper",
+    "category": "retro",
+    "mode": "light",
+    "palette": {
+      "background": "#F2F0E4",
+      "surface": "#FFFBF1",
+      "text": "#30362A",
+      "muted": "#565D4C",
+      "accent": "#4F622F",
+      "secondary": "#C3C893",
+      "border": "#D4D2C7",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "roast-ledger",
+    "name_zh": "深焙豆账",
+    "name_en": "Roast Ledger",
+    "category": "minimal",
+    "mode": "dark",
+    "palette": {
+      "background": "#261D19",
+      "surface": "#382A22",
+      "text": "#F7EEDF",
+      "muted": "#CEB7A1",
+      "accent": "#F4BD83",
+      "secondary": "#956C4F",
+      "border": "#60534A",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "rosewood-room-index",
+    "name_zh": "花梨室录",
+    "name_en": "Rosewood Room Index",
+    "category": "editorial",
+    "mode": "dark",
+    "palette": {
+      "background": "#291E1C",
+      "surface": "#3B2927",
+      "text": "#F7ECE2",
+      "muted": "#CEB9B2",
+      "accent": "#F1AE86",
+      "secondary": "#89635A",
+      "border": "#62524E",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "ruby-margin",
+    "name_zh": "红玛交易线",
+    "name_en": "Ruby Margin",
+    "category": "dark-dashboard",
+    "mode": "dark",
+    "palette": {
+      "background": "#2A181D",
+      "surface": "#3A242B",
+      "text": "#FCEEEF",
+      "muted": "#D8B9BF",
+      "accent": "#F9AEB8",
+      "secondary": "#995661",
+      "border": "#634E54",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "sable-subtitles",
+    "name_zh": "乌棕字幕",
+    "name_en": "Sable Subtitles",
+    "category": "minimal",
+    "mode": "dark",
+    "palette": {
+      "background": "#251D20",
+      "surface": "#32272E",
+      "text": "#F8EDF1",
+      "muted": "#C9B4C0",
+      "accent": "#E9B5D2",
+      "secondary": "#855870",
+      "border": "#5C5157",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "safety-orange-bench",
+    "name_zh": "工橙检修台",
+    "name_en": "Safety Orange Bench",
+    "category": "bold",
+    "mode": "dark",
+    "palette": {
+      "background": "#2D211B",
+      "surface": "#423025",
+      "text": "#FBEDE3",
+      "muted": "#D7BBAC",
+      "accent": "#FFA86E",
+      "secondary": "#A36542",
+      "border": "#69584D",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "saffron-shelf",
+    "name_zh": "藏红货架",
+    "name_en": "Saffron Shelf",
+    "category": "featured",
+    "mode": "light",
+    "palette": {
+      "background": "#FFF0DA",
+      "surface": "#FFFAF0",
+      "text": "#392A20",
+      "muted": "#695141",
+      "accent": "#90420E",
+      "secondary": "#F3C057",
+      "border": "#D5CEC4",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "salt-volume",
+    "name_zh": "盐白音量",
+    "name_en": "Salt Volume",
+    "category": "minimal",
+    "mode": "light",
+    "palette": {
+      "background": "#F1F3F5",
+      "surface": "#FFFFFF",
+      "text": "#1F2630",
+      "muted": "#536273",
+      "accent": "#2544A5",
+      "secondary": "#C8D4FC",
+      "border": "#CCD3DC",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "saltline-trade-atlas",
+    "name_zh": "盐纹商路图",
+    "name_en": "Saltline Trade Atlas",
+    "category": "editorial",
+    "mode": "light",
+    "palette": {
+      "background": "#E9EFEA",
+      "surface": "#F6FAF5",
+      "text": "#243432",
+      "muted": "#4C615D",
+      "accent": "#275C53",
+      "secondary": "#B4CDC4",
+      "border": "#CAD0CC",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "scarlet-roundhouse",
+    "name_zh": "猩红环馆",
+    "name_en": "Scarlet Roundhouse",
+    "category": "bold",
+    "mode": "light",
+    "palette": {
+      "background": "#FDF0E8",
+      "surface": "#FFF9F4",
+      "text": "#371F23",
+      "muted": "#724A4F",
+      "accent": "#A32635",
+      "secondary": "#F0ACAC",
+      "border": "#D5CBC8",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "shale-motion-kit",
+    "name_zh": "页砂动捕盒",
+    "name_en": "Shale Motion Kit",
+    "category": "featured",
+    "mode": "dark",
+    "palette": {
+      "background": "#202526",
+      "surface": "#2D3738",
+      "text": "#EDFAF8",
+      "muted": "#B4C9C8",
+      "accent": "#A1E2CF",
+      "secondary": "#586671",
+      "border": "#556060",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "sherbet-shelf",
+    "name_zh": "冰沙书架",
+    "name_en": "Sherbet Shelf",
+    "category": "playful",
+    "mode": "light",
+    "palette": {
+      "background": "#E2F7F6",
+      "surface": "#F2FCFC",
+      "text": "#1B4246",
+      "muted": "#446267",
+      "accent": "#116866",
+      "secondary": "#A4E6DD",
+      "border": "#B1DFDB",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "shoal-sourcebank",
+    "name_zh": "沙洲证据库",
+    "name_en": "Shoal Sourcebank",
+    "category": "featured",
+    "mode": "dark",
+    "palette": {
+      "background": "#241A29",
+      "surface": "#302438",
+      "text": "#F5ECF4",
+      "muted": "#CCB8CA",
+      "accent": "#F4BA9D",
+      "secondary": "#796B97",
+      "border": "#594E5F",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "shoutboard-topics",
+    "name_zh": "喊板议题集",
+    "name_en": "Shoutboard Topics",
+    "category": "bold",
+    "mode": "dark",
+    "palette": {
+      "background": "#24261B",
+      "surface": "#363920",
+      "text": "#F4F5E5",
+      "muted": "#C4C9A8",
+      "accent": "#D6ED6D",
+      "secondary": "#79874A",
+      "border": "#5E6049",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "sienna-batch-proof",
+    "name_zh": "赭土质证",
+    "name_en": "Sienna Batch Proof",
+    "category": "dark-dashboard",
+    "mode": "dark",
+    "palette": {
+      "background": "#30231F",
+      "surface": "#41302A",
+      "text": "#FCEEE1",
+      "muted": "#D8BFB4",
+      "accent": "#F4C19B",
+      "secondary": "#9D674B",
+      "border": "#685850",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "silt-endpoints",
+    "name_zh": "细泥接口册",
+    "name_en": "Silt Endpoints",
+    "category": "minimal",
+    "mode": "light",
+    "palette": {
+      "background": "#F3F1ED",
+      "surface": "#FCFCF8",
+      "text": "#242C28",
+      "muted": "#575C53",
+      "accent": "#35614D",
+      "secondary": "#ACBCA7",
+      "border": "#CFD0CC",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "slate-cabinet",
+    "name_zh": "页岩档柜",
+    "name_en": "Slate Cabinet",
+    "category": "minimal",
+    "mode": "dark",
+    "palette": {
+      "background": "#18212B",
+      "surface": "#242F3C",
+      "text": "#F1F5F8",
+      "muted": "#B4C3D3",
+      "accent": "#B0D4FF",
+      "secondary": "#526F8B",
+      "border": "#4F5963",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "smoke-relay",
+    "name_zh": "熏灰交接",
+    "name_en": "Smoke Relay",
+    "category": "featured",
+    "mode": "dark",
+    "palette": {
+      "background": "#25282C",
+      "surface": "#343A40",
+      "text": "#F1F2F4",
+      "muted": "#BFC8CE",
+      "accent": "#BFDCE9",
+      "secondary": "#6B8997",
+      "border": "#5C6166",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "smoked-proofing",
+    "name_zh": "烟玻发酵",
+    "name_en": "Smoked Proofing",
+    "category": "featured",
+    "mode": "dark",
+    "palette": {
+      "background": "#2A211B",
+      "surface": "#3A2F26",
+      "text": "#F9EFE4",
+      "muted": "#CEBCAC",
+      "accent": "#F5C183",
+      "secondary": "#A88A73",
+      "border": "#5B4A3C",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "snowfold-appointments",
+    "name_zh": "霁白会诊签",
+    "name_en": "Snowfold Appointments",
+    "category": "minimal",
+    "mode": "light",
+    "palette": {
+      "background": "#EFF3EE",
+      "surface": "#FDFEF9",
+      "text": "#26382D",
+      "muted": "#4E6153",
+      "accent": "#355D43",
+      "secondary": "#A9BAAC",
+      "border": "#D0D4CE",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "sodium-lamp",
+    "name_zh": "钠灯负载",
+    "name_en": "Sodium Lamp",
+    "category": "dark-dashboard",
+    "mode": "dark",
+    "palette": {
+      "background": "#252013",
+      "surface": "#372E1C",
+      "text": "#FFF1D8",
+      "muted": "#D7C398",
+      "accent": "#F5CA70",
+      "secondary": "#886F3E",
+      "border": "#615743",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "sorrel-press-archive",
+    "name_zh": "酸叶自刊架",
+    "name_en": "Sorrel Press Archive",
+    "category": "editorial",
+    "mode": "light",
+    "palette": {
+      "background": "#E9ECD4",
+      "surface": "#FAFAEC",
+      "text": "#2D3523",
+      "muted": "#566047",
+      "accent": "#4D5B26",
+      "secondary": "#C88F6E",
+      "border": "#CFD1C2",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "sprocket-stockroom",
+    "name_zh": "齿孔胶片房",
+    "name_en": "Sprocket Stockroom",
+    "category": "retro",
+    "mode": "dark",
+    "palette": {
+      "background": "#211F22",
+      "surface": "#322E33",
+      "text": "#F4EDF1",
+      "muted": "#C9BBC5",
+      "accent": "#F0B9D2",
+      "secondary": "#8F677C",
+      "border": "#5B565B",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "steel-pad-instrument",
+    "name_zh": "钢面节拍垫",
+    "name_en": "Steel Pad Instrument",
+    "category": "bold",
+    "mode": "dark",
+    "palette": {
+      "background": "#1A252D",
+      "surface": "#263842",
+      "text": "#EBF5FC",
+      "muted": "#B0C5D2",
+      "accent": "#9AD7F2",
+      "secondary": "#4F8196",
+      "border": "#4F6069",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "still-bracket",
+    "name_zh": "静括号",
+    "name_en": "Still Bracket",
+    "category": "minimal",
+    "mode": "dark",
+    "palette": {
+      "background": "#1E242D",
+      "surface": "#2A333F",
+      "text": "#EDF3FB",
+      "muted": "#B8C5D5",
+      "accent": "#A8CCE9",
+      "secondary": "#7A8D9E",
+      "border": "#535B66",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "sumac-masthead",
+    "name_zh": "漆红刊头",
+    "name_en": "Sumac Masthead",
+    "category": "editorial",
+    "mode": "light",
+    "palette": {
+      "background": "#FAF0E5",
+      "surface": "#FFF9EF",
+      "text": "#321F23",
+      "muted": "#684F50",
+      "accent": "#992F42",
+      "secondary": "#EBC6B9",
+      "border": "#D4CBC4",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "sunbaked-coffee-scale",
+    "name_zh": "晒陶称豆盘",
+    "name_en": "Sunbaked Coffee Scale",
+    "category": "retro",
+    "mode": "light",
+    "palette": {
+      "background": "#F2E2CF",
+      "surface": "#FFF4E7",
+      "text": "#3B2920",
+      "muted": "#6A5043",
+      "accent": "#894828",
+      "secondary": "#D99C73",
+      "border": "#D6C9BD",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "sunny-mending",
+    "name_zh": "晴黄缝补",
+    "name_en": "Sunny Mending",
+    "category": "playful",
+    "mode": "light",
+    "palette": {
+      "background": "#FFF3C9",
+      "surface": "#FFF9E6",
+      "text": "#473318",
+      "muted": "#70573A",
+      "accent": "#7D4E13",
+      "secondary": "#F3C866",
+      "border": "#E6CF95",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "table-almanac",
+    "name_zh": "餐桌物候刊",
+    "name_en": "Table Almanac",
+    "category": "editorial",
+    "mode": "light",
+    "palette": {
+      "background": "#FCF1DF",
+      "surface": "#FFFAF3",
+      "text": "#382D1C",
+      "muted": "#63553F",
+      "accent": "#79561D",
+      "secondary": "#E8C472",
+      "border": "#D5CFC6",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "tangerine-pocket-park",
+    "name_zh": "蜜橘口袋园",
+    "name_en": "Tangerine Pocket Park",
+    "category": "playful",
+    "mode": "light",
+    "palette": {
+      "background": "#FFF2D9",
+      "surface": "#FFF9EF",
+      "text": "#3E2D28",
+      "muted": "#6D5350",
+      "accent": "#A34117",
+      "secondary": "#F5C18E",
+      "border": "#EBC9A5",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "tare-shadow",
+    "name_zh": "皮重阴影",
+    "name_en": "Tare Shadow",
+    "category": "minimal",
+    "mode": "dark",
+    "palette": {
+      "background": "#212623",
+      "surface": "#2F3730",
+      "text": "#F0F3EA",
+      "muted": "#BBC6B2",
+      "accent": "#C3E399",
+      "secondary": "#6D825E",
+      "border": "#585E57",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "teal-fiber-watch",
+    "name_zh": "青缆监控",
+    "name_en": "Teal Fiber Watch",
+    "category": "dark-dashboard",
+    "mode": "dark",
+    "palette": {
+      "background": "#152226",
+      "surface": "#253238",
+      "text": "#EEF7F7",
+      "muted": "#AEC7C9",
+      "accent": "#87DBD4",
+      "secondary": "#477988",
+      "border": "#4F5B60",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "tinplate-cold-aisle",
+    "name_zh": "锡壳冷列",
+    "name_en": "Tinplate Cold Aisle",
+    "category": "dark-dashboard",
+    "mode": "dark",
+    "palette": {
+      "background": "#1B2933",
+      "surface": "#263944",
+      "text": "#E7F2F6",
+      "muted": "#B2CAD5",
+      "accent": "#B3DEF1",
+      "secondary": "#657A8E",
+      "border": "#4F6069",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "titanium-keycase",
+    "name_zh": "钛灰钥匣",
+    "name_en": "Titanium Keycase",
+    "category": "featured",
+    "mode": "dark",
+    "palette": {
+      "background": "#202329",
+      "surface": "#2C333B",
+      "text": "#ECF2FA",
+      "muted": "#BFC9D4",
+      "accent": "#B2C8FF",
+      "secondary": "#788AAB",
+      "border": "#4B5868",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "tram-stamps",
+    "name_zh": "小电车盖章",
+    "name_en": "Tram Stamps",
+    "category": "playful",
+    "mode": "light",
+    "palette": {
+      "background": "#EBF6F3",
+      "surface": "#F9FFFD",
+      "text": "#233741",
+      "muted": "#4C626D",
+      "accent": "#205A75",
+      "secondary": "#91D5CA",
+      "border": "#CCD5D6",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "triptych-scan",
+    "name_zh": "三折扫描台",
+    "name_en": "Triptych Scan",
+    "category": "featured",
+    "mode": "light",
+    "palette": {
+      "background": "#E9F1F4",
+      "surface": "#FAFDFF",
+      "text": "#223847",
+      "muted": "#4C5F6D",
+      "accent": "#225B70",
+      "secondary": "#A9D4DD",
+      "border": "#CDD4D8",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "ultrablue-docket",
+    "name_zh": "钴蓝排期单",
+    "name_en": "Ultrablue Docket",
+    "category": "bold",
+    "mode": "light",
+    "palette": {
+      "background": "#EEF2FF",
+      "surface": "#FAFBFF",
+      "text": "#182447",
+      "muted": "#465578",
+      "accent": "#2547AC",
+      "secondary": "#ADBEFB",
+      "border": "#CBCED8",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "ultramarine-timetable",
+    "name_zh": "群青车次",
+    "name_en": "Ultramarine Timetable",
+    "category": "bold",
+    "mode": "dark",
+    "palette": {
+      "background": "#232188",
+      "surface": "#2B2DA7",
+      "text": "#F7F5FF",
+      "muted": "#CDC9F4",
+      "accent": "#FFCC5D",
+      "secondary": "#DB90AF",
+      "border": "#7775D8",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "underpass-contact",
+    "name_zh": "桥下接触样",
+    "name_en": "Underpass Contact",
+    "category": "editorial",
+    "mode": "dark",
+    "palette": {
+      "background": "#201F1D",
+      "surface": "#302E28",
+      "text": "#F3EFE3",
+      "muted": "#C6BEA8",
+      "accent": "#F1D489",
+      "secondary": "#8A7D4C",
+      "border": "#59574F",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "unglazed-timecard",
+    "name_zh": "素陶工单",
+    "name_en": "Unglazed Timecard",
+    "category": "retro",
+    "mode": "light",
+    "palette": {
+      "background": "#F3E5D5",
+      "surface": "#FFF4E6",
+      "text": "#3C281C",
+      "muted": "#6E5344",
+      "accent": "#8A4429",
+      "secondary": "#D8AA8E",
+      "border": "#D6C9BC",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "vellum-bird-folio",
+    "name_zh": "膜纸鸣鸟志",
+    "name_en": "Vellum Bird Folio",
+    "category": "editorial",
+    "mode": "light",
+    "palette": {
+      "background": "#F1EBD9",
+      "surface": "#FDF9E9",
+      "text": "#31291F",
+      "muted": "#675B46",
+      "accent": "#81552E",
+      "secondary": "#C8B975",
+      "border": "#D2CDBF",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "verdigris-clockbench",
+    "name_zh": "铜绿钟修案",
+    "name_en": "Verdigris Clockbench",
+    "category": "retro",
+    "mode": "light",
+    "palette": {
+      "background": "#E4ECE2",
+      "surface": "#F7F9EE",
+      "text": "#28362E",
+      "muted": "#4D6255",
+      "accent": "#305D44",
+      "secondary": "#BEA474",
+      "border": "#CCD0C6",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "vermilion-galley",
+    "name_zh": "朱砂排样",
+    "name_en": "Vermilion Galley",
+    "category": "editorial",
+    "mode": "light",
+    "palette": {
+      "background": "#FFF2E9",
+      "surface": "#FFFAF5",
+      "text": "#301811",
+      "muted": "#6E493C",
+      "accent": "#AC301C",
+      "secondary": "#F3B696",
+      "border": "#E8BCAC",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "vesper-load-shift",
+    "name_zh": "昏灯移峰",
+    "name_en": "Vesper Load Shift",
+    "category": "dark-dashboard",
+    "mode": "dark",
+    "palette": {
+      "background": "#222520",
+      "surface": "#30372D",
+      "text": "#F0F5E4",
+      "muted": "#C2CDAC",
+      "accent": "#C3E675",
+      "secondary": "#66755A",
+      "border": "#585F53",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "violet-backplane",
+    "name_zh": "紫电背板",
+    "name_en": "Violet Backplane",
+    "category": "dark-dashboard",
+    "mode": "dark",
+    "palette": {
+      "background": "#20182E",
+      "surface": "#2B2040",
+      "text": "#F7EFFF",
+      "muted": "#C9BAE3",
+      "accent": "#C6A4FF",
+      "secondary": "#8169B5",
+      "border": "#4C3868",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "violet-swatchbox",
+    "name_zh": "暮紫色样箱",
+    "name_en": "Violet Swatchbox",
+    "category": "featured",
+    "mode": "dark",
+    "palette": {
+      "background": "#251C38",
+      "surface": "#36294F",
+      "text": "#F2EAFD",
+      "muted": "#CBB8E1",
+      "accent": "#D6B3FF",
+      "secondary": "#8064A6",
+      "border": "#5D5274",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "wallcourt-score",
+    "name_zh": "壁场计分牌",
+    "name_en": "Wallcourt Score",
+    "category": "bold",
+    "mode": "light",
+    "palette": {
+      "background": "#E8F4F9",
+      "surface": "#F8FDFF",
+      "text": "#25323A",
+      "muted": "#4C626D",
+      "accent": "#205570",
+      "secondary": "#77BCDE",
+      "border": "#CCD2D6",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "walnut-splice-deck",
+    "name_zh": "胡桃接带台",
+    "name_en": "Walnut Splice Deck",
+    "category": "retro",
+    "mode": "dark",
+    "palette": {
+      "background": "#30211D",
+      "surface": "#422F27",
+      "text": "#FBEBD8",
+      "muted": "#D9BFA5",
+      "accent": "#F7BD82",
+      "secondary": "#8D5D46",
+      "border": "#69564C",
+      "on_accent": "#000000"
+    }
+  },
+  {
+    "slug": "washed-rehearsal",
+    "name_zh": "蒸白排练表",
+    "name_en": "Washed Rehearsal",
+    "category": "minimal",
+    "mode": "light",
+    "palette": {
+      "background": "#F1EDF2",
+      "surface": "#FCFAFE",
+      "text": "#362C3A",
+      "muted": "#6A5A69",
+      "accent": "#665077",
+      "secondary": "#C8BDCD",
+      "border": "#D2CFD5",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "watershed-atelier",
+    "name_zh": "雨庭剖面",
+    "name_en": "Watershed Atelier",
+    "category": "featured",
+    "mode": "light",
+    "palette": {
+      "background": "#F5F2DF",
+      "surface": "#FFFDF1",
+      "text": "#283426",
+      "muted": "#546349",
+      "accent": "#285740",
+      "secondary": "#B1C98D",
+      "border": "#D2D3C6",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "wheat-fieldproof",
+    "name_zh": "麦黄校样",
+    "name_en": "Wheat Fieldproof",
+    "category": "editorial",
+    "mode": "light",
+    "palette": {
+      "background": "#F7F0DF",
+      "surface": "#FFFBF0",
+      "text": "#312921",
+      "muted": "#685744",
+      "accent": "#754A14",
+      "secondary": "#E9D29E",
+      "border": "#D4CFC5",
+      "on_accent": "#FFFFFF"
+    }
+  },
+  {
+    "slug": "wine-cellar-footnote",
+    "name_zh": "酒红脚注",
+    "name_en": "Wine Cellar Footnote",
+    "category": "editorial",
+    "mode": "dark",
+    "palette": {
+      "background": "#2D1822",
+      "surface": "#3D2330",
+      "text": "#F9E9ED",
+      "muted": "#D9B7C2",
+      "accent": "#F4B6BF",
+      "secondary": "#7D5964",
+      "border": "#644D58",
+      "on_accent": "#000000"
+    }
+  }
+]

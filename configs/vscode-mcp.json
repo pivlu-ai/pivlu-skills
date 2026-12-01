@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "pivlu": {
+      "type": "http",
+      "url": "https://pivlu.com/mcp"
+    }
+  }
+}

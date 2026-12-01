@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "pivlu": {
+      "type": "streamableHttp",
+      "url": "https://pivlu.com/mcp",
+      "disabled": false,
+      "autoApprove": []
+    }
+  }
+}

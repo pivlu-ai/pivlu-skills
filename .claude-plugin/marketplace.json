@@ -1,0 +1,14 @@
+{
+  "name": "pivlu-skills",
+  "description": "Pivlu tools for App Store research, UI design, and release preparation.",
+  "owner": {
+    "name": "Pivlu"
+  },
+  "plugins": [
+    {
+      "name": "pivlu",
+      "source": "./",
+      "description": "Pivlu Agent Skill and the read-only App Database MCP connector."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "pivlu": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote@0.17.2",
+        "https://pivlu.com/mcp",
+        "--transport",
+        "http-only"
+      ]
+    }
+  }
+}

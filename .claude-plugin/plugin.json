@@ -1,0 +1,20 @@
+{
+  "name": "pivlu",
+  "displayName": "Pivlu",
+  "version": "1.2.0",
+  "description": "Research App Store markets and pricing, choose original UI styles, and prepare an iOS release.",
+  "author": {
+    "name": "Pivlu"
+  },
+  "homepage": "https://pivlu.com/en/start/",
+  "repository": "https://github.com/pivlu-ai/pivlu-skills",
+  "license": "MIT",
+  "keywords": [
+    "app-store",
+    "market-research",
+    "design",
+    "mcp"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://pivlu.com/en/privacy/"
+}
